@@ -88,7 +88,8 @@
     { "@type": "WebApplication", "name": "SumaCells Payroll", "applicationCategory": "FinanceApplication", "url": "https://sumacells.com/nomina/", "description": "Calculadora de nómina e IRPF en España: tu sueldo neto mes a mes." },
     { "@type": "WebApplication", "name": "SumaCells Savings", "applicationCategory": "FinanceApplication", "url": "https://sumacells.com/ahorro/", "description": "Simula el crecimiento de tus ahorros invertidos en fondos indexados." },
     { "@type": "WebApplication", "name": "SumaCells Return", "applicationCategory": "FinanceApplication", "url": "https://sumacells.com/rentabilidad/", "description": "Calcula la rentabilidad anual real de tus inversiones." },
-    { "@type": "WebApplication", "name": "SumaCells Forecast", "applicationCategory": "FinanceApplication", "url": "https://sumacells.com/forecast/", "description": "Planifica tu futuro financiero a largo plazo proyectando tu patrimonio año a año." }
+    { "@type": "WebApplication", "name": "SumaCells Forecast", "applicationCategory": "FinanceApplication", "url": "https://sumacells.com/forecast/", "description": "Planifica tu futuro financiero a largo plazo proyectando tu patrimonio año a año." },
+    { "@type": "WebApplication", "name": "SumaCells Swap", "applicationCategory": "FinanceApplication", "url": "https://sumacells.com/mudanza/", "description": "Vende tu piso, compra otro y mira qué te queda: el dinero en cada paso, la nueva hipoteca, el IRPF de la venta y la plusvalía municipal." }
   ]
 }
 </script>
@@ -181,6 +182,19 @@
         '<path d="M38.5 21 L39.6 22.9 L41.5 24 L39.6 25.1 L38.5 27 L37.4 25.1 L35.5 24 L37.4 22.9 Z" fill="#1a2b5e"/>' +
         '<circle cx="11" cy="14" r="1.4" fill="#fff"/><circle cx="54" cy="18" r="1" fill="#fff"/><circle cx="52" cy="48" r="1.2" fill="#fff"/><circle cx="9" cy="50" r="1" fill="#fff"/>' +
         '<ellipse cx="32" cy="30" rx="26" ry="9" fill="none" stroke="url(#fOrbit)" stroke-width="2.4" transform="rotate(-22 32 30)" clip-path="url(#fFront)"/>' +
+      '</svg>',
+    mudanza:
+      '<svg class="app-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<defs><linearGradient id="sOrbit" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7aa1ff"/><stop offset="100%" stop-color="#f5c84b"/></linearGradient>' +
+        '<radialGradient id="sPlanet" cx="0.35" cy="0.3" r="0.85"><stop offset="0%" stop-color="#f8d97a"/><stop offset="55%" stop-color="#f5c84b"/><stop offset="100%" stop-color="#c79420"/></radialGradient>' +
+        '<clipPath id="sBack"><rect x="0" y="0" width="64" height="28"/></clipPath>' +
+        '<clipPath id="sFront"><rect x="0" y="28" width="64" height="36"/></clipPath></defs>' +
+        '<ellipse cx="32" cy="30" rx="26" ry="9" fill="none" stroke="url(#sOrbit)" stroke-width="2.4" transform="rotate(-22 32 30)" opacity="0.85" clip-path="url(#sBack)"/>' +
+        '<circle cx="32" cy="30" r="14" fill="url(#sPlanet)"/>' +
+        '<path d="M24 26.5 H38.5 M35 23 L38.5 26.5 L35 30" fill="none" stroke="#1a2b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M40 33.5 H25.5 M29 30 L25.5 33.5 L29 37" fill="none" stroke="#1a2b5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="11" cy="14" r="1.4" fill="#fff"/><circle cx="54" cy="18" r="1" fill="#fff"/><circle cx="52" cy="48" r="1.2" fill="#fff"/><circle cx="9" cy="50" r="1" fill="#fff"/>' +
+        '<ellipse cx="32" cy="30" rx="26" ry="9" fill="none" stroke="url(#sOrbit)" stroke-width="2.4" transform="rotate(-22 32 30)" clip-path="url(#sFront)"/>' +
       '</svg>'
   };
 
@@ -188,24 +202,24 @@
     es: {
       title: "SumaCells · Tu suite de calculadoras",
       eyebrow: "Herramientas financieras fáciles de entender",
-      q: { nomina: "¿Cuánto cobraré neto al mes?", casa: "¿Qué piso me puedo permitir?", rentabilidad: "¿Cuál es la rentabilidad de mi inversión?", forecast: "¿Cuánto tendré cuando me jubile?", ahorro: "Empieza a invertir, paso a paso" },
-      meta: { nomina: "1 dato", casa: "2 datos", rentabilidad: "4 datos", forecast: "3 datos", ahorro: "6 pasos" },
+      q: { nomina: "¿Cuánto cobraré neto al mes?", casa: "¿Qué piso me puedo permitir?", rentabilidad: "¿Cuál es la rentabilidad de mi inversión?", forecast: "¿Cuánto tendré cuando me jubile?", mudanza: "¿Me puedo cambiar de casa?", ahorro: "Empieza a invertir, paso a paso" },
+      meta: { nomina: "1 dato", casa: "2 datos", rentabilidad: "4 datos", forecast: "3 datos", mudanza: "4 datos", ahorro: "6 pasos" },
       sec: { calc: "Calculadoras", learn: "Guías" },
       cont: "Continúa donde lo dejaste", foot: "Herramientas orientativas, no asesoramiento financiero.", how: "Cómo calculamos"
     },
     ca: {
       title: "SumaCells · La teva suite de calculadores",
       eyebrow: "Eines financeres fàcils d'entendre",
-      q: { nomina: "Quant cobraré net cada mes?", casa: "Quin pis em puc permetre?", rentabilidad: "Quina és la rendibilitat de la meva inversió?", forecast: "Quant tindré quan em jubili?", ahorro: "Comença a invertir, pas a pas" },
-      meta: { nomina: "1 dada", casa: "2 dades", rentabilidad: "4 dades", forecast: "3 dades", ahorro: "6 passos" },
+      q: { nomina: "Quant cobraré net cada mes?", casa: "Quin pis em puc permetre?", rentabilidad: "Quina és la rendibilitat de la meva inversió?", forecast: "Quant tindré quan em jubili?", mudanza: "Em puc canviar de casa?", ahorro: "Comença a invertir, pas a pas" },
+      meta: { nomina: "1 dada", casa: "2 dades", rentabilidad: "4 dades", forecast: "3 dades", mudanza: "4 dades", ahorro: "6 passos" },
       sec: { calc: "Calculadores", learn: "Guies" },
       cont: "Continua on ho vas deixar", foot: "Eines orientatives, no assessorament financer.", how: "Com calculem"
     },
     en: {
       title: "SumaCells · Your suite of calculators",
       eyebrow: "Financial tools that are easy to understand",
-      q: { nomina: "How much will I take home each month?", casa: "What home can I afford?", rentabilidad: "What's the return on my investment?", forecast: "How much will I have when I retire?", ahorro: "Start investing, step by step" },
-      meta: { nomina: "1 input", casa: "2 inputs", rentabilidad: "4 inputs", forecast: "3 inputs", ahorro: "6 steps" },
+      q: { nomina: "How much will I take home each month?", casa: "What home can I afford?", rentabilidad: "What's the return on my investment?", forecast: "How much will I have when I retire?", mudanza: "Can I move to a new home?", ahorro: "Start investing, step by step" },
+      meta: { nomina: "1 input", casa: "2 inputs", rentabilidad: "4 inputs", forecast: "3 inputs", mudanza: "4 inputs", ahorro: "6 steps" },
       sec: { calc: "Calculators", learn: "Guides" },
       cont: "Pick up where you left off", foot: "Guidance tools, not financial advice.", how: "How we calculate"
     }
@@ -218,7 +232,7 @@
   /* Agrupación de apps en el hub. Cualquier app de brand.js que no figure aquí
      se añade automáticamente a "Calculadoras" (red de seguridad). */
   var GROUPS = [
-    { key: "calc",  ids: ["casa", "nomina", "rentabilidad", "forecast"] },
+    { key: "calc",  ids: ["casa", "mudanza", "nomina", "rentabilidad", "forecast"] },
     { key: "learn", ids: ["ahorro"] }
   ];
   // apps de brand.js sin grupo asignado → a Calculadoras (una sola vez)

@@ -27,10 +27,10 @@
    ============================================================ */
 (function () {
   var cfg = window.SUMACELLS || { brand: "SumaCells", apps: [] };
-  var inApp = /\/(casa|nomina|ahorro|rentabilidad|forecast|como-calculamos)\//.test(location.pathname);
+  var inApp = /\/(casa|nomina|ahorro|rentabilidad|forecast|mudanza|como-calculamos)\//.test(location.pathname);
   var prefix = inApp ? "../" : ""; // para llegar a las apps hermanas
 
-  var ICONS = { casa: "🏠", nomina: "🧾", ahorro: "📈", rentabilidad: "📊", forecast: "🔭" };
+  var ICONS = { casa: "🏠", nomina: "🧾", ahorro: "📈", rentabilidad: "📊", forecast: "🔭", mudanza: "🔁" };
   var MENU_T = {
     es: { apps: "Cambiar de app", lang: "Idioma", how: "Cómo calculamos" },
     ca: { apps: "Canviar d'app", lang: "Idioma", how: "Com calculem" },

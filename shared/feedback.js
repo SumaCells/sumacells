@@ -47,7 +47,8 @@
          : /\/nomina\//.test(p) ? "SumaCells Payroll"
          : /\/ahorro\//.test(p) ? "SumaCells Savings"
          : /\/rentabilidad\//.test(p) ? "SumaCells Return"
-         : /\/forecast\//.test(p) ? "SumaCells Forecast" : "SumaCells";
+         : /\/forecast\//.test(p) ? "SumaCells Forecast"
+         : /\/mudanza\//.test(p) ? "SumaCells Swap" : "SumaCells";
   }
   function lang() {
     var l = (document.documentElement.lang || "es").slice(0, 2).toLowerCase();

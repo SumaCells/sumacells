@@ -21,6 +21,7 @@
           : /\/ahorro\//.test(p)       ? "SumaCells Savings"
           : /\/rentabilidad\//.test(p) ? "SumaCells Return"
           : /\/forecast\//.test(p)     ? "SumaCells Forecast"
+          : /\/mudanza\//.test(p)      ? "SumaCells Swap"
           : /\/como-calculamos\//.test(p) ? "Cómo calculamos"
           : "Hub";
 

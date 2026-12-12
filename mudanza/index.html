@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vender tu piso y comprar otro: ¿qué te queda? · SumaCells Swap</title>
+<meta name="description" content="Calcula si te llega para cambiar de casa: vende tu piso, compra otro y mira el dinero en cada paso, la nueva cuota, el IRPF de la venta y la plusvalía municipal.">
+
+<!-- Favicon (planeta de la suite con dos flechas de intercambio, SVG inline) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='30' r='15' fill='%23f5c84b'/%3E%3Cpath d='M24 26.5 H38.5 M35 23 L38.5 26.5 L35 30 M40 33.5 H25.5 M29 30 L25.5 33.5 L29 37' fill='none' stroke='%231a2b5e' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='32' cy='34' rx='27' ry='9' fill='none' stroke='%237aa1ff' stroke-width='3' transform='rotate(-22 32 34)'/%3E%3C/svg%3E">
+
+<!-- Open Graph / previsualización en redes y mensajería -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SumaCells">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="¿Me puedo cambiar de casa? · SumaCells Swap">
+<meta property="og:description" content="Vende tu piso, compra otro y mira qué te queda: el dinero en cada paso, la nueva hipoteca, el IRPF de la venta y la plusvalía municipal.">
+<meta property="og:url" content="https://sumacells.com/mudanza/">
+<meta property="og:image" content="https://sumacells.com/mudanza/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SumaCells Swap — calculadora para vender tu piso y comprar otro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¿Me puedo cambiar de casa? · SumaCells Swap">
+<meta name="twitter:description" content="Vende tu piso, compra otro y mira qué te queda, con impuestos de la venta incluidos.">
+<meta name="twitter:image" content="https://sumacells.com/mudanza/og.jpg">
+
+<link rel="canonical" href="https://sumacells.com/mudanza/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+<style>
+  :root{
+    --primary:#1a2b5e; --secondary:#4a6dd1; --accent:#f5c84b;
+    --bg:#f4f6fb; --surface:#ffffff; --surface2:#f8fafd; --border:#dde3ea;
+    --text:#1a2733; --text-muted:#5a6a7a;
+    --danger:#e74c3c; --danger-bg:#fdf0ee; --success:#27ae60; --success-bg:#edfaf2; --warning:#e67e22; --warning-bg:#fef6ee;
+    --radius:10px; --radius-lg:14px;
+    --shadow:0 2px 12px rgba(26,60,94,0.08); --shadow-lg:0 4px 24px rgba(26,60,94,0.13);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;overflow-x:hidden}
+
+  .nav-btn{background:none;border:none;color:rgba(255,255,255,0.75);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.875rem;font-family:inherit}
+
+  .page{display:none;max-width:820px;margin:0 auto;padding:2rem 1.5rem 4rem}
+  .page.active{display:block}
+  .page-head{margin-bottom:1.5rem;padding-top:.5rem}
+  .page-head h1{font-size:1.4rem;font-weight:700;color:var(--primary);margin:0 0 4px}
+  .page-head p{color:var(--text-muted);font-size:.88rem;margin:0}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem 1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+  .card-title{font-size:.95rem;font-weight:700;color:var(--primary);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+  .card-title .icon{width:28px;height:28px;background:var(--bg);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+  .card-title .sub{font-weight:500;color:var(--text-muted);font-size:.8rem;margin-left:auto;text-align:right}
+  .collapsible .card-title{cursor:pointer;margin-bottom:0;user-select:none}
+  .collapsible .card-title .chev{color:var(--secondary);font-weight:800;transition:transform .2s;margin-left:8px}
+  .collapsible.open .card-title{margin-bottom:1rem}
+  .collapsible.open .card-title .chev{transform:rotate(90deg)}
+  .terms-body{display:none}
+  .collapsible.open .terms-body{display:block}
+  .sec-intro{color:var(--text-muted);font-size:.84rem;margin:0 0 1rem}
+
+  .field{margin-bottom:1rem}
+  .field:last-child{margin-bottom:0}
+  .field label{display:block;font-weight:600;font-size:.86rem;margin-bottom:5px}
+  .input-wrap{position:relative}
+  .input-wrap input,.input-wrap select{width:100%;padding:9px 34px 9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:.95rem;background:var(--surface);color:var(--text);outline:none;font-family:inherit;font-weight:600}
+  .input-wrap select{padding-right:12px;appearance:auto}
+  .input-wrap .unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:.85rem;pointer-events:none}
+  .hint{font-size:.78rem;color:var(--text-muted);margin-top:5px;display:flex;align-items:flex-start;gap:6px}
+  .hint:empty{display:none}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1rem}
+  .grid2 .field{margin-bottom:0}
+  .grid2 + .grid2,.grid2 + .field,.field + .grid2{margin-top:1rem}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+  .sub-h{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--secondary);font-weight:800;margin:1.3rem 0 .6rem}
+  .sub-h:first-child{margin-top:0}
+
+  .info-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--text-muted);color:#fff;font-size:.65rem;font-weight:700;cursor:help;flex-shrink:0;position:relative;font-style:normal}
+  .tooltip-box{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;font-size:.75rem;line-height:1.4;padding:8px 12px;border-radius:8px;width:230px;z-index:200;margin-bottom:6px;font-weight:400;white-space:normal;box-shadow:var(--shadow-lg);text-align:left}
+  .info-icon:hover .tooltip-box,.info-icon.show .tooltip-box{display:block}
+
+  .toggle-row{display:flex;align-items:center;gap:12px;margin:0}
+  .toggle-row + .toggle-row{margin-top:.8rem}
+  .toggle{position:relative;width:42px;height:24px;flex-shrink:0}
+  .toggle input{opacity:0;width:0;height:0;position:absolute}
+  .toggle-slider{position:absolute;inset:0;background:var(--border);border-radius:24px;cursor:pointer;transition:background .2s}
+  .toggle-slider:before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform .2s}
+  .toggle input:checked + .toggle-slider{background:var(--secondary)}
+  .toggle input:checked + .toggle-slider:before{transform:translateX(18px)}
+  .toggle input:focus-visible + .toggle-slider{outline:3px solid #f5c84b;outline-offset:2px}
+  .toggle-row .lab{font-weight:600;font-size:.88rem;line-height:1.35}
+  .toggle-row .lab small{display:block;font-weight:400;color:var(--text-muted);font-size:.76rem}
+
+  /* Orden de los pasos (chips segmentados) */
+  .order-lbl{display:block;font-weight:700;font-size:.86rem;margin:1rem 0 .45rem}
+  .order-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .order-row .chip{justify-content:center;text-align:center;line-height:1.25;padding:6px 10px;width:100%}
+
+  .result-hero{background:linear-gradient(135deg,var(--primary) 0%,#2563a8 100%);color:#fff;border-radius:var(--radius-lg);padding:1.6rem 1.6rem 1.4rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+  .result-hero .eyebrow{font-size:.9rem;font-weight:600;color:#c9d3ee;margin:0}
+  .result-hero .big{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#f5c84b;margin:.2rem 0 .25rem;font-variant-numeric:tabular-nums}
+  .result-hero .big.neg{color:#ffb4aa}
+  .result-hero p.t{margin:.3rem 0 0;font-size:.88rem;color:#dbe3f6}
+  @media(max-width:380px){.result-hero .big{font-size:2.15rem}}
+
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+  @media(max-width:560px){.kpis{grid-template-columns:1fr}}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;box-shadow:var(--shadow)}
+  .kpi .lab{display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:.8rem;font-weight:600;margin-bottom:4px}
+  .kpi .val{font-size:1.4rem;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums}
+  .kpi .note{font-size:.76rem;color:var(--text-muted);margin-top:2px}
+
+  .notice{border-radius:var(--radius);padding:.9rem 1.1rem;margin-bottom:1.25rem;border:1px solid;display:flex;gap:11px;align-items:flex-start}
+  .notice .ic{font-size:1.15rem;line-height:1.2;flex-shrink:0}
+  .notice h3{margin:0 0 3px;font-size:.92rem}
+  .notice p{margin:0;font-size:.85rem}
+  .notice.ok{background:var(--success-bg);border-color:#a7d8bd;color:#114b2a}
+  .notice.warn{background:var(--warning-bg);border-color:#f0c987;color:#7a4e00}
+  .notice.bad{background:var(--danger-bg);border-color:#f3c4be;color:#8f261e}
+  .mini-warn{font-size:.8rem;color:#7a4e00;background:var(--warning-bg);border:1px solid #f0c987;border-radius:8px;padding:.5rem .7rem;margin:.7rem 0 0}
+  .mini-info{font-size:.8rem;color:var(--text-muted);background:var(--bg);border-radius:8px;padding:.5rem .7rem;margin:.7rem 0 0}
+
+  /* Paso a paso */
+  .step{margin-bottom:1.3rem}
+  .step:last-child{margin-bottom:0}
+  .step-h{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--primary);font-size:.93rem;margin-bottom:.2rem}
+  .step-n{width:24px;height:24px;border-radius:12px;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0}
+  .step-when{font-weight:500;color:var(--text-muted);font-size:.78rem;margin-left:auto;text-align:right}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px dashed var(--border);font-size:.88rem}
+  .row .l{display:flex;align-items:center;gap:7px;min-width:0}
+  .row .l .tag{font-size:.7rem;font-weight:800;width:19px;height:19px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .tag.plus{background:var(--success-bg);color:var(--success)}
+  .tag.minus{background:var(--danger-bg);color:var(--danger)}
+  .tag.eq{background:#eaf0fb;color:var(--secondary)}
+  .row .pct{color:var(--text-muted);font-size:.76rem}
+  .row .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row .v.pos{color:var(--success)}.row .v.neg{color:var(--danger)}
+  .row.bal{border-bottom:none;font-weight:800;color:var(--primary)}
+  .row.bal .l{font-weight:800}
+  .row.bal.neg .v{color:var(--danger)}
+  .row.total{border-bottom:none;border-top:2px solid var(--primary);margin-top:5px;padding-top:12px;font-size:1rem}
+  .row.total .l{font-weight:800;color:var(--primary)}
+  .row.total .v{font-weight:800;font-size:1.05rem}
+  .row.sub .l{padding-left:1.6rem;color:var(--text-muted)}
+  .row.sub .v{color:var(--text-muted);font-weight:600}
+  .blocktitle{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--secondary);font-weight:800;margin:1.1rem 0 .3rem}
+  .blocktitle:first-child{margin-top:0}
+  .flow-note{color:var(--text-muted);font-size:.8rem;margin:.9rem 0 0}
+
+  .disclaimer{background:#fff8e7;border:1px solid #f0d070;border-radius:var(--radius);padding:1rem 1.25rem;margin-top:1.5rem;font-size:.82rem;color:#6b5300}
+  .notice-row{text-align:center;margin:.9rem 0 .2rem}
+  .notice-link{background:none;border:none;padding:0;font:inherit;font-size:.78rem;color:var(--text-muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .notice-link:hover{color:var(--primary)}
+  .ext-link{display:inline-flex;align-items:center;gap:5px;margin-top:.9rem;font-size:.84rem;color:var(--secondary);text-decoration:none;font-weight:700}
+  .ext-link:hover{text-decoration:underline}
+  .ext-link svg{width:13px;height:13px;flex-shrink:0}
+
+  .edu-item{margin-bottom:.75rem}
+  .edu-trigger{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.95rem 1.2rem;cursor:pointer;font-weight:700;font-size:.93rem;color:var(--primary);box-shadow:var(--shadow)}
+  .edu-trigger .chev{transition:transform .2s;color:var(--secondary);font-weight:800}
+  .edu-item.open .edu-trigger{border-radius:var(--radius) var(--radius) 0 0}
+  .edu-item.open .edu-trigger .chev{transform:rotate(90deg)}
+  .edu-body{display:none;background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);padding:1.1rem 1.2rem;font-size:.88rem;line-height:1.7}
+  .edu-item.open .edu-body{display:block}
+  .edu-body p{margin:0 0 .6rem}
+  .edu-body p:last-child{margin-bottom:0}
+  .edu-body .ex{background:var(--bg);border-left:3px solid var(--secondary);border-radius:6px;padding:.7rem .9rem;margin-top:.6rem;font-size:.83rem;color:var(--text-muted)}
+
+  .hidden{display:none!important}
+  .btn-row{margin:0 0 1.5rem}
+  .btn-calc{display:block;width:100%;background:var(--accent);color:#4a3800;border:none;border-radius:var(--radius);padding:.85rem 1.2rem;font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+  .share-row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:1.5rem 0 .4rem}
+  .share-row .btn-accent{padding:0 1.1rem;font-family:inherit;font-size:.95rem;cursor:pointer}
+  .copied{font-size:.84rem;font-weight:700;color:var(--success);opacity:0;transition:opacity .2s}
+  .copied.show{opacity:1}
+  .share-note{font-size:.78rem;color:var(--text-muted);margin:0 0 1.5rem}
+  .err{display:none;background:var(--danger-bg);border:1px solid #f3c4be;color:#8f261e;border-radius:var(--radius);padding:.7rem .9rem;font-size:.85rem;margin:0 0 1rem}
+  .err.show{display:block}
+  @media(max-width:600px){ .page{padding:1rem .8rem 3rem} }
+</style>
+<link rel="stylesheet" href="../shared/skin.css">
+<script src="../shared/ux.js"></script>
+<script src="../shared/brand.js"></script>
+<script src="../shared/header.js" defer></script>
+<script src="../shared/analytics.js" defer></script>
+<script src="../shared/feedback.js" defer></script>
+
+<!-- Datos estructurados: aplicación + preguntas frecuentes (texto real de "¿Cómo funciona?") -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SumaCells Swap",
+  "url": "https://sumacells.com/mudanza/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "es-ES",
+  "description": "Calcula si te llega para vender tu piso y comprar otro: el dinero en cada paso, la nueva hipoteca, el IRPF de la venta con la exención por reinversión y la plusvalía municipal.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "isPartOf": { "@type": "WebSite", "name": "SumaCells", "url": "https://sumacells.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Es mejor vender primero o comprar primero?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Si vendes primero, sabes exactamente con cuánto dinero cuentas, pero puede que tengas que vivir de alquiler unos meses. Si compras primero, te mudas sin prisas, pero tienes que pagar la entrada, el impuesto y los gastos del piso nuevo antes de cobrar el tuyo: con tus ahorros o con un préstamo puente. La calculadora te enseña el dinero que tienes tras cada paso en los dos órdenes." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Pago IRPF al vender mi piso si me compro otro?",
+      "acceptedAnswer": { "@type": "Answer", "text": "La ganancia de vender tu vivienda habitual (la que has vivido al menos 3 años) no paga IRPF si reinviertes en otra vivienda habitual en los 2 años anteriores o posteriores. Lo que cuenta es lo que obtienes menos la hipoteca que cancelas: si el piso nuevo cuesta al menos eso, la ganancia queda exenta del todo; si cuesta menos, solo una parte. Con 65 años o más está exenta siempre. La parte que no queda exenta tributa en la base del ahorro, del 19% al 30%." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es la plusvalía municipal y cómo se calcula?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Es un impuesto del ayuntamiento sobre la subida de valor del suelo. Hay dos formas de calcularla y pagas la más baja: la objetiva (valor catastral del suelo × un coeficiente según los años que has tenido el piso × el tipo del ayuntamiento, como mucho un 30%) y la real (lo que has ganado según las escrituras × la parte que es suelo × el tipo). Si vendes por menos de lo que compraste, no se paga." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué gastos tiene vender un piso?",
+      "acceptedAnswer": { "@type": "Answer", "text": "La comisión de la inmobiliaria si la usas (suele ir del 3% al 5% más IVA), cancelar la hipoteca en el registro, el certificado energético y, en algunas comunidades, la cédula de habitabilidad. Si cancelas la hipoteca antes de tiempo, el banco puede cobrar una comisión con un tope legal: en variable, un 0,25% los 3 primeros años o un 0,15% los 5 primeros; en fija, un 2% los 10 primeros años y un 1,5% después." }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué impuestos se pagan al comprar el piso nuevo?",
+      "acceptedAnswer": { "@type": "Answer", "text": "En vivienda de segunda mano, el impuesto de transmisiones patrimoniales (ITP), que depende de la comunidad autónoma: en Cataluña, un 10% hasta 600.000 € (con tramos más altos para pisos caros) y un 5% en algunos casos, como jóvenes o familias numerosas. Además, notaría, registro, gestoría y tasación, en torno a un 1% del precio." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<astro-header app="mudanza" version="v1.0">
+  <button slot="tabs" class="nav-btn active" id="nav-calc" onclick="showPage('calc')" data-i18n="nav_calc">Calculadora</button>
+  <button slot="tabs" class="nav-btn" id="nav-how" onclick="showPage('how')" data-i18n="nav_how">¿Cómo funciona?</button>
+</astro-header>
+<script>document.addEventListener('astro-lang',function(e){ if(window.setLang) window.setLang(e.detail.lang); });</script>
+
+<!-- ================= CALCULADORA ================= -->
+<div class="page active" id="page-calc">
+  <div class="page-head">
+    <h1 data-i18n="calc_title">¿Me puedo cambiar de casa?</h1>
+    <p data-i18n="calc_subtitle">Vende tu piso, compra otro y mira qué te queda en cada paso.</p>
+  </div>
+
+  <!-- Gancho: lo mínimo para un primer resultado -->
+  <div class="card" id="hookCard">
+    <div class="grid2">
+      <div class="field">
+        <label data-i18n="lbl_newPrice">Precio del piso que quieres</label>
+        <div class="input-wrap"><input id="newPrice" type="text" inputmode="numeric" placeholder="p. ej. 350.000" data-ph="ph_newPrice"><span class="unit">€</span></div>
+      </div>
+      <div class="field">
+        <label data-i18n="lbl_salePrice">Precio al que venderás el tuyo</label>
+        <div class="input-wrap"><input id="salePrice" type="text" inputmode="numeric" placeholder="p. ej. 280.000" data-ph="ph_salePrice"><span class="unit">€</span></div>
+      </div>
+      <div class="field">
+        <label><span data-i18n="lbl_pendingMort">Lo que te queda de hipoteca</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_pendingMort">Lo que aún debes al banco del piso que vendes (el capital pendiente, lo ves en la app del banco). Se cancela con el dinero de la venta. Si no tienes hipoteca, déjalo vacío.</span></span></label>
+        <div class="input-wrap"><input id="pendingMort" type="text" inputmode="numeric" placeholder="p. ej. 110.000" data-ph="ph_pendingMort"><span class="unit">€</span></div>
+      </div>
+      <div class="field">
+        <label><span data-i18n="lbl_savings">Tus ahorros hoy</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_savings">El dinero que tienes disponible para la operación, sin contar el piso. Con él pagas la entrada, el impuesto y los gastos del piso nuevo.</span></span></label>
+        <div class="input-wrap"><input id="savings" type="text" inputmode="numeric" placeholder="p. ej. 60.000" data-ph="ph_savings"><span class="unit">€</span></div>
+      </div>
+    </div>
+    <span class="order-lbl" data-i18n="lbl_order">¿Qué haces primero?</span>
+    <div class="order-row" role="group" aria-label="Orden">
+      <button type="button" class="chip on" id="ordSell" onclick="setOrder('sell')" aria-pressed="true" data-i18n="ord_sell">Vendo y luego compro</button>
+      <button type="button" class="chip" id="ordBuy" onclick="setOrder('buy')" aria-pressed="false" data-i18n="ord_buy">Compro y luego vendo</button>
+    </div>
+  </div>
+
+  <div class="err" id="errBox" role="alert"></div>
+
+  <!-- Acción principal -->
+  <div class="btn-row">
+    <button type="button" class="btn-calc" id="calcBtn" onclick="doCalculate()" data-i18n="btn_calc">Calcular</button>
+  </div>
+
+  <div class="notice-row">
+    <button type="button" class="notice-link" onclick="showNotice()" data-i18n="notice_link">⚠️ Aviso: es una herramienta orientativa</button>
+  </div>
+
+  <!-- Avanzado 1 · Compra e hipoteca -->
+  <div class="card collapsible" id="buyCard">
+    <div class="card-title" role="button" tabindex="0">
+      <div class="icon">🏦</div> <span data-i18n="card_buy">El piso nuevo y la hipoteca</span>
+      <span class="sub" data-i18n="card_opt">opcional</span><span class="chev">›</span>
+    </div>
+    <div class="terms-body">
+      <div class="grid2">
+        <div class="field">
+          <label><span data-i18n="lbl_ltv">Financia el banco</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_ltv">La parte del precio que pone el banco. Lo habitual es el 80%; el resto (la entrada) lo pones tú.</span></span></label>
+          <div class="input-wrap"><input id="ltv" type="text" inputmode="decimal" value="80"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_rate">Interés de la hipoteca</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_rate">Lo que cobra el banco al año por prestarte. Pon el que te ofrezcan.</span></span></label>
+          <div class="input-wrap"><input id="rate" type="text" inputmode="decimal" value="2,5"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_years">Años para devolverla</label>
+          <div class="input-wrap"><input id="years" type="text" inputmode="numeric" value="30"><span class="unit" data-i18n="u_years">años</span></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_reform">Reforma del piso nuevo</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_reform">Si vas a reformar antes de entrar. Se paga justo después de comprar. Si no reformas, déjalo vacío.</span></span></label>
+          <div class="input-wrap"><input id="reform" type="text" inputmode="numeric" placeholder="p. ej. 20.000" data-ph="ph_reform"><span class="unit">€</span></div>
+        </div>
+      </div>
+      <p class="sub-h" data-i18n="sub_itp">Impuesto y gastos de la compra</p>
+      <div class="grid2">
+        <div class="field">
+          <label><span data-i18n="lbl_ccaa">Comunidad autónoma</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_ccaa">En vivienda de segunda mano pagas el ITP (impuesto de transmisiones patrimoniales). Lo fija cada comunidad.</span></span></label>
+          <div class="input-wrap"><select id="ccaa"></select></div>
+          <div class="hint" id="itpHint"></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_itpRed">Tipo reducido de ITP</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_itpRed">Solo si tienes derecho a uno. En Cataluña es del 5% para jóvenes hasta 35 años con rentas bajas, familias numerosas o monoparentales y personas con discapacidad, con requisitos de precio: compruébalos en la Agència Tributària de Catalunya.</span></span></label>
+          <div class="input-wrap"><input id="itpRed" type="text" inputmode="decimal" placeholder="p. ej. 5" data-ph="ph_itpRed"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_buyCostPct">Notaría, registro y gestoría</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_buyCostPct">Notaría (0,2%–0,5%), registro (0,1%–0,25%), gestoría y tasación (unos cientos de euros). Los gastos de la escritura de la hipoteca los paga el banco desde 2019.</span></span></label>
+          <div class="input-wrap"><input id="buyCostPct" type="text" inputmode="decimal" value="1"><span class="unit">%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avanzado 2 · Venta -->
+  <div class="card collapsible" id="sellCard">
+    <div class="card-title" role="button" tabindex="0">
+      <div class="icon">🏷️</div> <span data-i18n="card_sell">Los gastos de vender</span>
+      <span class="sub" data-i18n="card_opt">opcional</span><span class="chev">›</span>
+    </div>
+    <div class="terms-body">
+      <div class="grid2">
+        <div class="field">
+          <label><span data-i18n="lbl_agency">Comisión de la inmobiliaria</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_agency">Suele ir del 3% al 5% del precio de venta, y se le suma el IVA (21%). Pon 0 si vendes sin agencia.</span></span></label>
+          <div class="input-wrap"><input id="agencyPct" type="text" inputmode="decimal" value="3"><span class="unit" data-i18n="u_vat">% + IVA</span></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_sellOther">Otros gastos de la venta</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_sellOther">Cancelar la hipoteca en el registro (notaría, registro y gestoría), el certificado energético y, en Cataluña, la cédula de habitabilidad.</span></span></label>
+          <div class="input-wrap"><input id="sellOther" type="text" inputmode="numeric" value="1.000"><span class="unit">€</span></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_mortType">Tu hipoteca actual es</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_mortType">El banco puede cobrarte una comisión por cancelarla antes de tiempo. Calculamos el máximo legal para hipotecas firmadas desde junio de 2019. Si es anterior, mira tu escritura.</span></span></label>
+          <div class="input-wrap"><select id="mortType">
+            <option value="var" data-i18n="mt_var">Variable</option>
+            <option value="fix" data-i18n="mt_fix">Fija o mixta</option>
+            <option value="none" data-i18n="mt_none">Sin comisión por cancelar</option>
+          </select></div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_mortAge">Años que lleva firmada</label>
+          <div class="input-wrap"><input id="mortAge" type="text" inputmode="numeric" value="10"><span class="unit" data-i18n="u_years">años</span></div>
+          <div class="hint" id="cancelHint"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avanzado 3 · Impuestos de la venta -->
+  <div class="card collapsible" id="taxCard">
+    <div class="card-title" role="button" tabindex="0">
+      <div class="icon">🧾</div> <span data-i18n="card_tax">Impuestos de la venta</span>
+      <span class="sub" data-i18n="card_tax_sub">IRPF y plusvalía</span><span class="chev">›</span>
+    </div>
+    <div class="terms-body">
+      <p class="sec-intro" data-i18n="tax_intro">Con lo que te costó tu piso estimamos lo que pagarás a Hacienda (IRPF) y al ayuntamiento (plusvalía municipal).</p>
+      <div class="grid2">
+        <div class="field">
+          <label><span data-i18n="lbl_buyPrice">Lo que te costó tu piso</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_buyPrice">El precio que figura en la escritura de compra, sin impuestos ni gastos.</span></span></label>
+          <div class="input-wrap"><input id="buyPrice" type="text" inputmode="numeric" placeholder="p. ej. 180.000" data-ph="ph_buyPrice"><span class="unit">€</span></div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_buyYear">Año en que lo compraste</label>
+          <div class="input-wrap"><input id="buyYear" type="text" inputmode="numeric" placeholder="p. ej. 2015" data-ph="ph_buyYear"></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_buyCostsOld">Impuestos y gastos de esa compra</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_buyCostsOld">El ITP (o IVA) y la notaría, el registro y la gestoría que pagaste al comprarlo. Hacienda te deja sumarlos a lo que te costó, así la ganancia es menor.</span></span></label>
+          <div class="input-wrap"><input id="buyCostsOld" type="text" inputmode="numeric" placeholder="p. ej. 20.000" data-ph="ph_buyCostsOld"><span class="unit">€</span></div>
+          <div class="hint" id="buyCostsHint"></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_improvements">Mejoras que has hecho</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_improvements">Obras que aumentan el valor (reformar la cocina o el baño, cambiar ventanas…), con factura. Las reparaciones y el mantenimiento no cuentan.</span></span></label>
+          <div class="input-wrap"><input id="improvements" type="text" inputmode="numeric" placeholder="p. ej. 10.000" data-ph="ph_improvements"><span class="unit">€</span></div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_saleYear">Año en que lo venderás</label>
+          <div class="input-wrap"><input id="saleYear" type="text" inputmode="numeric" value="2027"></div>
+        </div>
+      </div>
+
+      <p class="sub-h" data-i18n="sub_irpf">Para el IRPF</p>
+      <div class="toggle-row">
+        <label class="toggle"><input type="checkbox" id="habitual" checked><span class="toggle-slider"></span></label>
+        <div class="lab"><span data-i18n="chk_habitual">Es tu vivienda habitual desde hace 3 años o más</span><small data-i18n="chk_habitual_sub">Si no, no hay exención por reinversión</small></div>
+      </div>
+      <div class="toggle-row">
+        <label class="toggle"><input type="checkbox" id="newHabitual" checked><span class="toggle-slider"></span></label>
+        <div class="lab"><span data-i18n="chk_newHabitual">El piso nuevo también será tu vivienda habitual</span><small data-i18n="chk_newHabitual_sub">Y lo compras como mucho 2 años antes o después de vender</small></div>
+      </div>
+      <div class="toggle-row">
+        <label class="toggle"><input type="checkbox" id="age65"><span class="toggle-slider"></span></label>
+        <div class="lab"><span data-i18n="chk_age65">Tengo 65 años o más</span><small data-i18n="chk_age65_sub">La venta de tu vivienda habitual no paga IRPF</small></div>
+      </div>
+      <div class="grid2" style="margin-top:1rem">
+        <div class="field">
+          <label><span data-i18n="lbl_sharesGain">Ganancia de inversiones que vendes</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_sharesGain">Si vendes fondos o acciones para pagar la entrada, pon lo que ganas con ellos (no el total que vendes). Tributa junto con la venta del piso.</span></span></label>
+          <div class="input-wrap"><input id="sharesGain" type="text" inputmode="numeric" placeholder="p. ej. 8.000" data-ph="ph_sharesGain"><span class="unit">€</span></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_otherSavings">Otras ganancias del ahorro ese año</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_otherSavings">Intereses, dividendos y otras ganancias que ya tengas ese año. Hacen que la venta tribute a un tipo más alto.</span></span></label>
+          <div class="input-wrap"><input id="otherSavings" type="text" inputmode="numeric" placeholder="p. ej. 2.000" data-ph="ph_otherSavings"><span class="unit">€</span></div>
+        </div>
+      </div>
+
+      <p class="sub-h" data-i18n="sub_pm">Para la plusvalía municipal</p>
+      <div class="grid2">
+        <div class="field">
+          <label><span data-i18n="lbl_catSuelo">Valor catastral del suelo</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_catSuelo">Viene en tu recibo del IBI, separado del valor de la construcción.</span></span></label>
+          <div class="input-wrap"><input id="catSuelo" type="text" inputmode="numeric" placeholder="p. ej. 40.000" data-ph="ph_catSuelo"><span class="unit">€</span></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_catTotal">Valor catastral total</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_catTotal">También en el recibo del IBI. Sirve para saber qué parte del piso es suelo.</span></span></label>
+          <div class="input-wrap"><input id="catTotal" type="text" inputmode="numeric" placeholder="p. ej. 100.000" data-ph="ph_catTotal"><span class="unit">€</span></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_munRate">Tipo del ayuntamiento</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_munRate">Lo fija cada ayuntamiento en su ordenanza, como mucho un 30%.</span></span></label>
+          <div class="input-wrap"><input id="munRate" type="text" inputmode="decimal" value="30"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_coef">Coeficiente</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_coef">Depende de los años que has tenido el piso. Ponemos el máximo legal desde el 1 de diciembre de 2026; tu ayuntamiento puede aplicar uno más bajo.</span></span></label>
+          <div class="input-wrap"><input id="coef" type="text" inputmode="decimal" placeholder="automático" data-ph="ph_coef"></div>
+          <div class="hint" id="coefHint"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avanzado 4 · Compra entre dos -->
+  <div class="card" id="coupleCard">
+    <div class="toggle-row">
+      <label class="toggle"><input type="checkbox" id="couple"><span class="toggle-slider"></span></label>
+      <div class="lab"><span data-i18n="chk_couple">Compramos entre dos</span><small data-i18n="chk_couple_sub">Repartimos la hipoteca, la entrada y la reforma</small></div>
+    </div>
+    <div id="coupleWrap" class="hidden" style="margin-top:1rem">
+      <p class="sec-intro" data-i18n="couple_intro">Pon qué parte pagas tú. Las cifras del resultado son las tuyas.</p>
+      <div class="grid2">
+        <div class="field">
+          <label data-i18n="lbl_downShare">Tu parte de la entrada y los gastos</label>
+          <div class="input-wrap"><input id="downShare" type="text" inputmode="decimal" value="50"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_mortShare">Tu parte de la hipoteca</label>
+          <div class="input-wrap"><input id="mortShare" type="text" inputmode="decimal" value="50"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label data-i18n="lbl_reformShare">Tu parte de la reforma</label>
+          <div class="input-wrap"><input id="reformShare" type="text" inputmode="decimal" value="50"><span class="unit">%</span></div>
+        </div>
+        <div class="field">
+          <label><span data-i18n="lbl_oldShare">Tu parte del piso que vendes</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_oldShare">Si el piso que vendes también es de las dos personas, cada una paga sus impuestos por su parte.</span></span></label>
+          <div class="input-wrap"><input id="oldShare" type="text" inputmode="decimal" value="100"><span class="unit">%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTADOS (ocultos hasta pulsar Calcular) -->
+  <div id="results" class="hidden">
+    <div class="result-hero" id="hero">
+      <p class="eyebrow" id="heroEyebrow">—</p>
+      <p class="big" id="heroVal">—</p>
+      <p class="t" id="heroSub"></p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="lab"><span data-i18n="kpi_mort">Hipoteca nueva</span></div>
+        <div class="val" id="kMort">—</div>
+        <div class="note" id="kMortNote"></div>
+      </div>
+      <div class="kpi">
+        <div class="lab"><span data-i18n="kpi_cost">Te cuesta cambiarte</span> <span class="info-icon">i<span class="tooltip-box" data-i18n="tip_kpi_cost">Impuestos y gastos de comprar y vender, sin contar la reforma. Es el dinero que se queda por el camino.</span></span></div>
+        <div class="val" id="kCost">—</div>
+        <div class="note" id="kCostNote"></div>
+      </div>
+    </div>
+
+    <div class="notice ok" id="notice">
+      <div class="ic" id="noticeIc">✅</div>
+      <div><h3 id="noticeTitle">—</h3><p id="noticeText">—</p></div>
+    </div>
+
+    <div id="shareBox">
+      <div class="share-row">
+        <button class="btn-accent" id="shareBtn" type="button"><span data-i18n="share_btn">🔗 Compartir mi cálculo</span></button>
+        <span class="copied" id="copied" data-i18n="copied" aria-live="polite">¡Enlace copiado!</span>
+      </div>
+      <p class="share-note" data-i18n="share_note">El enlace incluye las cifras que has puesto, para que quien lo abra vea el mismo cálculo.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">👣</div> <span data-i18n="steps_title">Tu dinero, paso a paso</span></div>
+      <div id="stepsBody"></div>
+      <p class="flow-note" id="stepsNote"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">🧾</div> <span data-i18n="tax_title">Impuestos de la venta</span></div>
+      <div id="taxBody"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">⚖️</div> <span data-i18n="cost_title">Lo que te cuesta cambiarte</span></div>
+      <div id="costBody"></div>
+      <p class="flow-note" data-i18n="cost_note">El patrimonio neto es lo que tienes menos lo que debes: el dinero, más la parte del piso que es tuya, menos la hipoteca. La reforma se cuenta como un gasto, aunque puede subir el valor del piso.</p>
+      <a class="ext-link" id="homeLink" href="../casa/"><span data-i18n="home_link">¿Te darán esa hipoteca? Compruébalo con SumaCells Home</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </div>
+  </div><!-- /results -->
+
+  <div id="legalWrap" style="display:none">
+    <div class="disclaimer" data-i18n="disclaimer">SumaCells Swap es una herramienta orientativa para entender las cuentas de cambiar de casa. No es asesoramiento financiero ni fiscal: los impuestos dependen de tu situación, de tu comunidad autónoma y de tu ayuntamiento, y las normas cambian. Antes de firmar, consulta con tu gestoría o un asesor. Tus datos se calculan en tu navegador y no se guardan; usamos Umami Analytics (sin cookies ni datos personales) solo para contar visitas.</div>
+  </div>
+
+  <div id="feedbackWrap" style="display:none">
+    <astro-feedback></astro-feedback>
+  </div>
+</div><!-- /#page-calc -->
+
+<!-- ================= CÓMO FUNCIONA ================= -->
+<div class="page" id="page-how">
+  <div class="page-head">
+    <h1 data-i18n="how_title">¿Cómo funciona?</h1>
+    <p data-i18n="how_subtitle">Cambiar de casa en pasos sencillos. Toca cada apartado para ampliar.</p>
+  </div>
+  <div class="edu-item open" data-edu>
+    <div class="edu-trigger"><span data-i18n="how1_t">1 · ¿Vender primero o comprar primero?</span><span class="chev">›</span></div>
+    <div class="edu-body">
+      <p data-i18n="how1_p1">Si vendes primero, sabes exactamente con cuánto dinero cuentas, pero puede que tengas que vivir de alquiler unos meses.</p>
+      <p data-i18n="how1_p2">Si compras primero, te mudas sin prisas, pero tienes que pagar la entrada, el impuesto y los gastos del piso nuevo antes de cobrar el tuyo: con tus ahorros o con un préstamo puente. La calculadora te enseña el dinero que tienes tras cada paso en los dos órdenes.</p>
+    </div>
+  </div>
+  <div class="edu-item" data-edu>
+    <div class="edu-trigger"><span data-i18n="how2_t">2 · El IRPF de la venta y la exención por reinversión</span><span class="chev">›</span></div>
+    <div class="edu-body">
+      <p data-i18n="how2_p1">La ganancia de vender tu vivienda habitual (la que has vivido al menos 3 años) no paga IRPF si reinviertes en otra vivienda habitual en los 2 años anteriores o posteriores.</p>
+      <p data-i18n="how2_p2">Lo que cuenta es lo que obtienes menos la hipoteca que cancelas: si el piso nuevo cuesta al menos eso, la ganancia queda exenta del todo; si cuesta menos, solo una parte. Con 65 años o más está exenta siempre. La parte que no queda exenta tributa en la base del ahorro, del 19% al 30%.</p>
+      <div class="ex" data-i18n="how2_ex">Ejemplo: vendes por 390.000 €, pagas 10.000 € de gastos y cancelas 40.000 € de hipoteca: obtienes 340.000 €. Si el piso nuevo cuesta 200.000 €, reinviertes un 59% y solo queda exenta esa parte de la ganancia.</div>
+    </div>
+  </div>
+  <div class="edu-item" data-edu>
+    <div class="edu-trigger"><span data-i18n="how3_t">3 · La plusvalía municipal</span><span class="chev">›</span></div>
+    <div class="edu-body">
+      <p data-i18n="how3_p1">Es un impuesto del ayuntamiento sobre la subida de valor del suelo. Hay dos formas de calcularla y pagas la más baja: la objetiva (valor catastral del suelo × un coeficiente según los años que has tenido el piso × el tipo del ayuntamiento, como mucho un 30%) y la real (lo que has ganado según las escrituras × la parte que es suelo × el tipo).</p>
+      <p data-i18n="how3_p2">Si vendes por menos de lo que compraste, no se paga. Se paga en el mes siguiente a la venta, así que la contamos en ese paso.</p>
+    </div>
+  </div>
+  <div class="edu-item" data-edu>
+    <div class="edu-trigger"><span data-i18n="how4_t">4 · Los gastos de vender</span><span class="chev">›</span></div>
+    <div class="edu-body">
+      <p data-i18n="how4_p1">La comisión de la inmobiliaria si la usas (suele ir del 3% al 5% más IVA), cancelar la hipoteca en el registro, el certificado energético y, en algunas comunidades, la cédula de habitabilidad.</p>
+      <p data-i18n="how4_p2">Si cancelas la hipoteca antes de tiempo, el banco puede cobrar una comisión con un tope legal: en variable, un 0,25% los 3 primeros años o un 0,15% los 5 primeros; en fija, un 2% los 10 primeros años y un 1,5% después.</p>
+    </div>
+  </div>
+  <div class="edu-item" data-edu>
+    <div class="edu-trigger"><span data-i18n="how5_t">5 · Los impuestos y gastos del piso nuevo</span><span class="chev">›</span></div>
+    <div class="edu-body">
+      <p data-i18n="how5_p1">En vivienda de segunda mano, el impuesto de transmisiones patrimoniales (ITP), que depende de la comunidad autónoma: en Cataluña, un 10% hasta 600.000 € (con tramos más altos para pisos caros) y un 5% en algunos casos, como jóvenes o familias numerosas.</p>
+      <p data-i18n="how5_p2">Además, notaría, registro, gestoría y tasación, en torno a un 1% del precio. El banco no financia nada de esto: sale de tu bolsillo, igual que la entrada.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= MODELO DE CÁLCULO (sin DOM) =================
+   Basado en la hoja "Flat calc" del Excel del dueño, con los errores corregidos
+   y los impuestos afinados (ver /como-calculamos/). Todo en euros nominales.      */
+var SwapModel=(function(){
+  // ITP de vivienda usada por comunidad. scale = tramos marginales [hasta, tipo].
+  // Fuente: webs comparativas a 24-9-2026 (ver Cómo calculamos); editable con "tipo reducido".
+  var CCAA={
+    cat:{n:'Cataluña',scale:[[600000,.10],[900000,.11],[1500000,.12],[Infinity,.13]]},
+    and:{n:'Andalucía',r:.07}, ara:{n:'Aragón',r:.08,more:1}, ast:{n:'Asturias',r:.08,more:1},
+    bal:{n:'Illes Balears',r:.08,more:1}, can:{n:'Canarias',r:.065}, cnt:{n:'Cantabria',r:.09},
+    clm:{n:'Castilla-La Mancha',r:.09}, cyl:{n:'Castilla y León',scale:[[250000,.08],[Infinity,.10]]},
+    val:{n:'Comunitat Valenciana',r:.09,whole:[1000000,.11]}, ext:{n:'Extremadura',r:.08,more:1},
+    gal:{n:'Galicia',r:.08}, mad:{n:'Comunidad de Madrid',r:.06}, mur:{n:'Región de Murcia',r:.0775},
+    rio:{n:'La Rioja',r:.07}, nav:{n:'Navarra',r:.06}, pva:{n:'País Vasco',r:.04}, ceu:{n:'Ceuta y Melilla',r:.03}
+  };
+  function itp(ccaa,price,red){
+    if(red>0) return price*red;
+    var c=CCAA[ccaa]||CCAA.cat;
+    if(c.scale){ var t=0,lo=0; c.scale.forEach(function(b){ if(price>lo){ t+=(Math.min(price,b[0])-lo)*b[1]; } lo=b[0]; }); return t; }
+    if(c.whole && price>c.whole[0]) return price*c.whole[1];
+    return price*c.r;
+  }
+  // Plusvalía municipal: coeficientes máximos del art. 107.4 TRLRHL desde el 1-12-2026 (RDL 29/2026, art. 10)
+  var COEF=[.17,.16,.16,.17,.17,.19,.21,.23,.24,.25,.22,.18,.14,.12,.11,.11,.11,.11,.13,.20,.30];
+  function coefFor(years){ return COEF[Math.max(0,Math.min(20,years))]; }
+  // Comisión máxima por cancelar la hipoteca (Ley 5/2019, firmadas desde 16-6-2019)
+  function cancelPct(type,age){
+    if(type==='fix') return age<10?.02:.015;
+    if(type==='var') return age<3?.0025:(age<5?.0015:0);
+    return 0;
+  }
+  // Escala del ahorro del IRPF (estatal + autonómica), vigente desde 2025
+  function ahorro(b){
+    b=Math.max(0,b);
+    return Math.min(b,6000)*.19+Math.max(Math.min(b-6000,44000),0)*.21+Math.max(Math.min(b-50000,150000),0)*.23
+         +Math.max(Math.min(b-200000,100000),0)*.27+Math.max(b-300000,0)*.30;
+  }
+  // Coeficientes de abatimiento (DT 9ª LIRPF): pisos comprados antes de 1995.
+  // Suponemos compra y venta a 1 de julio y que no has usado antes el límite de 400.000 €.
+  function abat(gain,vt,buyYear,saleYear){
+    if(!(buyYear>0) || buyYear>1994 || gain<=0) return 0;
+    var day=864e5, acq=Date.UTC(buyYear,6,1), sale=Date.UTC(Math.max(saleYear,buyYear+1),6,1);
+    var pre=Math.min(1,Math.max(0,(Date.UTC(2006,0,19)-acq)/(sale-acq)));
+    var n=Math.ceil((Date.UTC(1996,11,31)-acq)/(365.25*day));
+    var pct=n>10?1:Math.max(0,(n-2)*.1111);
+    var lim=vt>0?Math.min(1,400000/vt):1;
+    return gain*pre*lim*pct;
+  }
+  function annuity(P,i,n){ if(!(P>0)||!(n>0)) return 0; return i>0?P*i/(1-Math.pow(1+i,-n)):P/n; }
+
+  function run(p){
+    var o={p:p};
+    var cp=!!p.couple;
+    var dS=cp?p.downShare:1, mS=cp?p.mortShare:1, rS=cp?p.reformShare:1, oS=cp?p.oldShare:1;
+    o.shares={down:dS,mort:mS,reform:rS,old:oS};
+    // --- Compra ---
+    o.mort=p.newPrice*p.ltv;
+    o.pay=annuity(o.mort,p.rate/12,Math.round(p.years*12));
+    o.down=p.newPrice-o.mort;
+    o.itp=itp(p.ccaa,p.newPrice,p.itpRed);
+    o.itpEff=p.newPrice>0?o.itp/p.newPrice:0;
+    o.buyCosts=p.newPrice*p.buyCostPct;
+    o.outlay=o.down+o.itp+o.buyCosts;                      // lo que sale del bolsillo (los dos)
+    o.myMort=o.mort*mS; o.myPay=o.pay*mS;
+    // % del piso nuevo que es tuyo: lo que pones (entrada+gastos) + tu hipoteca, sobre el total
+    // (corrige el Excel: la 2.ª persona apuntaba al desembolso de otro escenario)
+    var tot=o.outlay+o.mort;
+    o.ownNew=tot>0?(o.outlay*dS+o.mort*mS)/tot:1;
+    o.myReform=p.reform*rS;
+    // --- Venta ---
+    o.agency=p.salePrice*p.agencyPct*1.21;
+    o.sellCosts=o.agency+p.sellOther;
+    o.cancelPct=cancelPct(p.mortType,p.mortAge);
+    o.cancelFee=p.pendingMort*o.cancelPct;
+    // --- Impuestos de la venta ---
+    o.hasTax=p.buyPrice>0 && p.buyYear>0;
+    o.years=o.hasTax?Math.max(0,Math.floor(p.saleYear-p.buyYear)):0;
+    o.coefAuto=coefFor(o.years);
+    o.coef=p.coef>0?p.coef:o.coefAuto;
+    o.realGain=o.hasTax?Math.max(0,p.salePrice-p.buyPrice):0;
+    o.hasCat=p.catSuelo>0;
+    o.sueloRatio=(p.catSuelo>0&&p.catTotal>0)?Math.min(1,p.catSuelo/p.catTotal):.4;   // 40% si no lo sabemos
+    o.pmReal=o.realGain*o.sueloRatio*p.munRate;
+    o.pmObj=o.hasCat?p.catSuelo*o.coef*p.munRate:null;
+    o.pm=!o.hasTax||o.realGain<=0?0:(o.hasCat?Math.min(o.pmObj,o.pmReal):o.pmReal);
+    o.pmMethod=o.realGain<=0?'none':(!o.hasCat?'real-est':(o.pmObj<=o.pmReal?'obj':'real'));
+    o.buyCostsOldEst=!(p.buyCostsOld>0);
+    var buyCostsOld=o.buyCostsOldEst?p.buyPrice*.11:p.buyCostsOld;   // si no lo sabe: ~10% ITP + 1% gastos
+    function person(share,isMe){
+      var r={share:share};
+      r.vt=share*(p.salePrice-o.sellCosts-o.pm);                       // valor de transmisión (neto de gastos y plusvalía)
+      r.va=share*(p.buyPrice+buyCostsOld+p.improvements);               // valor de adquisición
+      r.gain=Math.max(0,r.vt-r.va); r.loss=r.vt<r.va;
+      r.abat=abat(r.gain,r.vt,p.buyYear,p.saleYear);
+      r.gainRed=r.gain-r.abat;
+      r.obtained=r.vt-share*p.pendingMort;                              // importe obtenido (art. 41 RIRPF)
+      r.reinvest=p.newPrice*(isMe?o.ownNew:1-o.ownNew);
+      if(p.age65 && p.habitual){ r.exPct=1; r.exWhy='age'; }
+      else if(p.habitual && p.newHabitual){ r.exPct=r.obtained<=0?1:Math.min(1,r.reinvest/r.obtained); r.exWhy='reinv'; }
+      else { r.exPct=0; r.exWhy=p.habitual?'nonew':'nohab'; }
+      r.taxable=r.gainRed*(1-r.exPct);
+      var other=isMe?p.otherSavings:0, sh=isMe?p.sharesGain:0;
+      r.taxHouse=ahorro(r.taxable+other)-ahorro(other);
+      r.taxTotal=ahorro(r.taxable+sh+other)-ahorro(other);
+      r.taxShares=r.taxTotal-r.taxHouse;
+      r.pm=o.pm*share;
+      return r;
+    }
+    o.me=person(oS,true);
+    o.partner=(cp && oS<1)?person(1-oS,false):null;
+    if(!o.hasTax){ o.me.taxHouse=0; o.me.taxTotal=ahorro(p.sharesGain+p.otherSavings)-ahorro(p.otherSavings); o.me.taxShares=o.me.taxTotal; }
+    // --- Pasos (importes tuyos, con signo) ---
+    var sell={k:'sell',items:[['sale',p.salePrice*oS],['pend',-p.pendingMort*oS],['sellc',-o.sellCosts*oS]]};
+    if(o.cancelFee>0) sell.items.push(['cancel',-o.cancelFee*oS]);
+    if(o.hasTax && o.pm>0) sell.items.push(['pm',-o.me.pm]);
+    var buy={k:'buy',items:[['down',-o.down*dS],['itp',-o.itp*dS],['buyc',-o.buyCosts*dS]]};
+    var steps=p.order==='buy'?[buy]:[sell,buy];
+    if(p.reform>0) steps.push({k:'reform',items:[['reform',-o.myReform]]});
+    if(p.order==='buy') steps.push(sell);
+    var irpf=o.me.taxTotal;
+    if(o.hasTax || irpf>0) steps.push({k:'irpf',items:[['irpf',-irpf]]});
+    o.steps=steps;
+    // Coste de cambiarte (tuyo): impuestos y gastos, sin reforma ni impuesto de otras inversiones
+    o.friction=[['itp',o.itp*dS],['buyc',o.buyCosts*dS],['sellc',o.sellCosts*oS],['cancel',o.cancelFee*oS],['pm',o.hasTax?o.me.pm:0],['irpfh',o.me.taxHouse]];
+    return o;
+  }
+  return {run:run, CCAA:CCAA, itp:itp, coefFor:coefFor, cancelPct:cancelPct, ahorro:ahorro, abat:abat, annuity:annuity};
+})();
+if(typeof module!=='undefined') module.exports=SwapModel;
+/* ================= FIN DEL MODELO ================= */
+</script>
+
+<script>
+(function(){
+  var T={
+    es:{
+      nav_calc:'Calculadora', nav_how:'¿Cómo funciona?',
+      calc_title:'¿Me puedo cambiar de casa?', calc_subtitle:'Vende tu piso, compra otro y mira qué te queda en cada paso.',
+      lbl_newPrice:'Precio del piso que quieres', lbl_salePrice:'Precio al que venderás el tuyo',
+      lbl_pendingMort:'Lo que te queda de hipoteca', tip_pendingMort:'Lo que aún debes al banco del piso que vendes (el capital pendiente, lo ves en la app del banco). Se cancela con el dinero de la venta. Si no tienes hipoteca, déjalo vacío.',
+      lbl_savings:'Tus ahorros hoy', tip_savings:'El dinero que tienes disponible para la operación, sin contar el piso. Con él pagas la entrada, el impuesto y los gastos del piso nuevo.',
+      ph_newPrice:'p. ej. 350.000', ph_salePrice:'p. ej. 280.000', ph_pendingMort:'p. ej. 110.000', ph_savings:'p. ej. 60.000',
+      ph_reform:'p. ej. 20.000', ph_itpRed:'p. ej. 5', ph_buyPrice:'p. ej. 180.000', ph_buyYear:'p. ej. 2015', ph_buyCostsOld:'p. ej. 20.000',
+      ph_improvements:'p. ej. 10.000', ph_sharesGain:'p. ej. 8.000', ph_otherSavings:'p. ej. 2.000', ph_catSuelo:'p. ej. 40.000', ph_catTotal:'p. ej. 100.000', ph_coef:'automático',
+      lbl_order:'¿Qué haces primero?', ord_sell:'Vendo y luego compro', ord_buy:'Compro y luego vendo',
+      btn_calc:'Calcular', notice_link:'⚠️ Aviso: es una herramienta orientativa',
+      card_buy:'El piso nuevo y la hipoteca', card_opt:'opcional', card_sell:'Los gastos de vender', card_tax:'Impuestos de la venta', card_tax_sub:'IRPF y plusvalía',
+      lbl_ltv:'Financia el banco', tip_ltv:'La parte del precio que pone el banco. Lo habitual es el 80%; el resto (la entrada) lo pones tú.',
+      lbl_rate:'Interés de la hipoteca', tip_rate:'Lo que cobra el banco al año por prestarte. Pon el que te ofrezcan.',
+      lbl_years:'Años para devolverla', u_years:'años',
+      lbl_reform:'Reforma del piso nuevo', tip_reform:'Si vas a reformar antes de entrar. Se paga justo después de comprar. Si no reformas, déjalo vacío.',
+      sub_itp:'Impuesto y gastos de la compra',
+      lbl_ccaa:'Comunidad autónoma', tip_ccaa:'En vivienda de segunda mano pagas el ITP (impuesto de transmisiones patrimoniales). Lo fija cada comunidad.',
+      lbl_itpRed:'Tipo reducido de ITP', tip_itpRed:'Solo si tienes derecho a uno. En Cataluña es del 5% para jóvenes hasta 35 años con rentas bajas, familias numerosas o monoparentales y personas con discapacidad, con requisitos de precio: compruébalos en la Agència Tributària de Catalunya.',
+      lbl_buyCostPct:'Notaría, registro y gestoría', tip_buyCostPct:'Notaría (0,2%–0,5%), registro (0,1%–0,25%), gestoría y tasación (unos cientos de euros). Los gastos de la escritura de la hipoteca los paga el banco desde 2019.',
+      lbl_agency:'Comisión de la inmobiliaria', tip_agency:'Suele ir del 3% al 5% del precio de venta, y se le suma el IVA (21%). Pon 0 si vendes sin agencia.', u_vat:'% + IVA',
+      lbl_sellOther:'Otros gastos de la venta', tip_sellOther:'Cancelar la hipoteca en el registro (notaría, registro y gestoría), el certificado energético y, en Cataluña, la cédula de habitabilidad.',
+      lbl_mortType:'Tu hipoteca actual es', tip_mortType:'El banco puede cobrarte una comisión por cancelarla antes de tiempo. Calculamos el máximo legal para hipotecas firmadas desde junio de 2019. Si es anterior, mira tu escritura.',
+      mt_var:'Variable', mt_fix:'Fija o mixta', mt_none:'Sin comisión por cancelar', lbl_mortAge:'Años que lleva firmada',
+      tax_intro:'Con lo que te costó tu piso estimamos lo que pagarás a Hacienda (IRPF) y al ayuntamiento (plusvalía municipal).',
+      lbl_buyPrice:'Lo que te costó tu piso', tip_buyPrice:'El precio que figura en la escritura de compra, sin impuestos ni gastos.',
+      lbl_buyYear:'Año en que lo compraste',
+      lbl_buyCostsOld:'Impuestos y gastos de esa compra', tip_buyCostsOld:'El ITP (o IVA) y la notaría, el registro y la gestoría que pagaste al comprarlo. Hacienda te deja sumarlos a lo que te costó, así la ganancia es menor.',
+      lbl_improvements:'Mejoras que has hecho', tip_improvements:'Obras que aumentan el valor (reformar la cocina o el baño, cambiar ventanas…), con factura. Las reparaciones y el mantenimiento no cuentan.',
+      lbl_saleYear:'Año en que lo venderás',
+      sub_irpf:'Para el IRPF',
+      chk_habitual:'Es tu vivienda habitual desde hace 3 años o más', chk_habitual_sub:'Si no, no hay exención por reinversión',
+      chk_newHabitual:'El piso nuevo también será tu vivienda habitual', chk_newHabitual_sub:'Y lo compras como mucho 2 años antes o después de vender',
+      chk_age65:'Tengo 65 años o más', chk_age65_sub:'La venta de tu vivienda habitual no paga IRPF',
+      lbl_sharesGain:'Ganancia de inversiones que vendes', tip_sharesGain:'Si vendes fondos o acciones para pagar la entrada, pon lo que ganas con ellos (no el total que vendes). Tributa junto con la venta del piso.',
+      lbl_otherSavings:'Otras ganancias del ahorro ese año', tip_otherSavings:'Intereses, dividendos y otras ganancias que ya tengas ese año. Hacen que la venta tribute a un tipo más alto.',
+      sub_pm:'Para la plusvalía municipal',
+      lbl_catSuelo:'Valor catastral del suelo', tip_catSuelo:'Viene en tu recibo del IBI, separado del valor de la construcción.',
+      lbl_catTotal:'Valor catastral total', tip_catTotal:'También en el recibo del IBI. Sirve para saber qué parte del piso es suelo.',
+      lbl_munRate:'Tipo del ayuntamiento', tip_munRate:'Lo fija cada ayuntamiento en su ordenanza, como mucho un 30%.',
+      lbl_coef:'Coeficiente', tip_coef:'Depende de los años que has tenido el piso. Ponemos el máximo legal desde el 1 de diciembre de 2026; tu ayuntamiento puede aplicar uno más bajo.',
+      chk_couple:'Compramos entre dos', chk_couple_sub:'Repartimos la hipoteca, la entrada y la reforma',
+      couple_intro:'Pon qué parte pagas tú. Las cifras del resultado son las tuyas.',
+      lbl_downShare:'Tu parte de la entrada y los gastos', lbl_mortShare:'Tu parte de la hipoteca', lbl_reformShare:'Tu parte de la reforma',
+      lbl_oldShare:'Tu parte del piso que vendes', tip_oldShare:'Si el piso que vendes también es de las dos personas, cada una paga sus impuestos por su parte.',
+      kpi_mort:'Hipoteca nueva', kpi_cost:'Te cuesta cambiarte', tip_kpi_cost:'Impuestos y gastos de comprar y vender, sin contar la reforma. Es el dinero que se queda por el camino.',
+      share_btn:'🔗 Compartir mi cálculo', copied:'¡Enlace copiado!', share_note:'El enlace incluye las cifras que has puesto, para que quien lo abra vea el mismo cálculo.',
+      steps_title:'Tu dinero, paso a paso', tax_title:'Impuestos de la venta', cost_title:'Lo que te cuesta cambiarte',
+      cost_note:'El patrimonio neto es lo que tienes menos lo que debes: el dinero, más la parte del piso que es tuya, menos la hipoteca. La reforma se cuenta como un gasto, aunque puede subir el valor del piso.',
+      home_link:'¿Te darán esa hipoteca? Compruébalo con SumaCells Home',
+      disclaimer:'SumaCells Swap es una herramienta orientativa para entender las cuentas de cambiar de casa. No es asesoramiento financiero ni fiscal: los impuestos dependen de tu situación, de tu comunidad autónoma y de tu ayuntamiento, y las normas cambian. Antes de firmar, consulta con tu gestoría o un asesor. Tus datos se calculan en tu navegador y no se guardan; usamos Umami Analytics (sin cookies ni datos personales) solo para contar visitas.',
+      how_title:'¿Cómo funciona?', how_subtitle:'Cambiar de casa en pasos sencillos. Toca cada apartado para ampliar.',
+      how1_t:'1 · ¿Vender primero o comprar primero?',
+      how1_p1:'Si vendes primero, sabes exactamente con cuánto dinero cuentas, pero puede que tengas que vivir de alquiler unos meses.',
+      how1_p2:'Si compras primero, te mudas sin prisas, pero tienes que pagar la entrada, el impuesto y los gastos del piso nuevo antes de cobrar el tuyo: con tus ahorros o con un préstamo puente. La calculadora te enseña el dinero que tienes tras cada paso en los dos órdenes.',
+      how2_t:'2 · El IRPF de la venta y la exención por reinversión',
+      how2_p1:'La ganancia de vender tu vivienda habitual (la que has vivido al menos 3 años) no paga IRPF si reinviertes en otra vivienda habitual en los 2 años anteriores o posteriores.',
+      how2_p2:'Lo que cuenta es lo que obtienes menos la hipoteca que cancelas: si el piso nuevo cuesta al menos eso, la ganancia queda exenta del todo; si cuesta menos, solo una parte. Con 65 años o más está exenta siempre. La parte que no queda exenta tributa en la base del ahorro, del 19% al 30%.',
+      how2_ex:'Ejemplo: vendes por 390.000 €, pagas 10.000 € de gastos y cancelas 40.000 € de hipoteca: obtienes 340.000 €. Si el piso nuevo cuesta 200.000 €, reinviertes un 59% y solo queda exenta esa parte de la ganancia.',
+      how3_t:'3 · La plusvalía municipal',
+      how3_p1:'Es un impuesto del ayuntamiento sobre la subida de valor del suelo. Hay dos formas de calcularla y pagas la más baja: la objetiva (valor catastral del suelo × un coeficiente según los años que has tenido el piso × el tipo del ayuntamiento, como mucho un 30%) y la real (lo que has ganado según las escrituras × la parte que es suelo × el tipo).',
+      how3_p2:'Si vendes por menos de lo que compraste, no se paga. Se paga en el mes siguiente a la venta, así que la contamos en ese paso.',
+      how4_t:'4 · Los gastos de vender',
+      how4_p1:'La comisión de la inmobiliaria si la usas (suele ir del 3% al 5% más IVA), cancelar la hipoteca en el registro, el certificado energético y, en algunas comunidades, la cédula de habitabilidad.',
+      how4_p2:'Si cancelas la hipoteca antes de tiempo, el banco puede cobrar una comisión con un tope legal: en variable, un 0,25% los 3 primeros años o un 0,15% los 5 primeros; en fija, un 2% los 10 primeros años y un 1,5% después.',
+      how5_t:'5 · Los impuestos y gastos del piso nuevo',
+      how5_p1:'En vivienda de segunda mano, el impuesto de transmisiones patrimoniales (ITP), que depende de la comunidad autónoma: en Cataluña, un 10% hasta 600.000 € (con tramos más altos para pisos caros) y un 5% en algunos casos, como jóvenes o familias numerosas.',
+      how5_p2:'Además, notaría, registro, gestoría y tasación, en torno a un 1% del precio. El banco no financia nada de esto: sale de tu bolsillo, igual que la entrada.',
+      // dinámicos
+      hero_left:'Después del cambio te quedarán', hero_short:'Después del cambio te faltarán',
+      hero_sub:function(m,c){ return 'con una hipoteca de '+m+' ('+c+' al mes)'; },
+      hero_sub_nomort:'sin hipoteca nueva', hero_pretax:' · aún sin los impuestos de la venta',
+      bar_lbl:'Te quedarán',
+      mort_note:function(pct,y){ return pct+'% del precio · '+y+' años'; },
+      mort_note_you:function(m){ return 'tu parte: '+m; },
+      cost_note_k:function(pct){ return pct+' del precio del piso nuevo'; },
+      n_ok_t:'Te llega en todos los pasos', n_ok_p:function(min){ return 'En el momento más justo te quedan '+min+'. Guarda un colchón para imprevistos y para los meses entre la venta y la compra.'; },
+      n_bridge_t:'Necesitarás un puente', n_bridge_p:function(gap,when){ return 'Entre '+when+' te faltan hasta '+gap+'. Puedes pedir un préstamo puente, negociar con el comprador las fechas o vender primero.'; },
+      n_short_t:'No te llega', n_short_p:function(gap){ return 'Al final te faltan '+gap+'. Prueba con un piso más barato, una hipoteca más alta o una reforma más pequeña.'; },
+      n_negsale_t:'La venta no cubre tu hipoteca', n_negsale_p:'Lo que te queda de hipoteca y los gastos superan el precio de venta: tendrás que poner la diferencia.',
+      when_buy_sell:'la compra y la venta', when_sell_buy:'la venta y la compra',
+      st_sell:'Vendes tu piso', st_buy:'Compras el piso nuevo', st_reform:'Reformas', st_irpf:'Declaración de la renta',
+      st_when_irpf:function(y){ return 'en junio de '+y; }, st_start:'Tus ahorros hoy', st_after:'Te quedan',
+      it_sale:'Precio de venta', it_pend:'Cancelas tu hipoteca', it_sellc:'Inmobiliaria y otros gastos', it_cancel:'Comisión del banco por cancelar', it_pm:'Plusvalía municipal',
+      it_down:'Entrada', it_itp:'ITP (impuesto de compra)', it_buyc:'Notaría, registro y gestoría', it_reform:'Reforma', it_irpf:'IRPF de la venta', it_irpfh:'IRPF de la venta del piso',
+      steps_note_share:function(s){ return 'Cifras de tu parte: '+s+'.'; },
+      steps_note_ord_sell:'Mientras no compras, el dinero de la venta puede estar en una cuenta remunerada. No lo contamos.',
+      steps_note_ord_buy:'Si compras primero, durante unos meses pagas a la vez la hipoteca nueva y la que te queda del piso actual.',
+      // impuestos
+      tx_pending:'Añade <b>lo que te costó tu piso</b> y el año en «Impuestos de la venta» para estimar el IRPF y la plusvalía.',
+      tx_irpf_h:'IRPF · ganancia de la venta', tx_pm_h:'Plusvalía municipal',
+      tx_vt:'Vendes por (menos gastos y plusvalía)', tx_va:'Te costó (con impuestos, gastos y mejoras)', tx_gain:'Ganancia', tx_loss:'No hay ganancia: no pagas IRPF por la venta',
+      tx_abat:'Reducción por comprar antes de 1995', tx_obtained:'Lo que obtienes (menos la hipoteca que cancelas)', tx_reinvest:'Lo que reinviertes en el piso nuevo',
+      tx_ex:function(p){ return 'Parte exenta ('+p+')'; }, tx_taxable:'Ganancia que tributa', tx_tax:'IRPF que pagas por el piso', tx_tax_sh:'IRPF por las inversiones que vendes',
+      tx_why_age:'Con 65 años o más, la venta de tu vivienda habitual está exenta del todo.',
+      tx_why_nohab:'Si no es tu vivienda habitual desde hace 3 años, no hay exención por reinversión: toda la ganancia tributa.',
+      tx_why_nonew:'Si el piso nuevo no va a ser tu vivienda habitual, no hay exención por reinversión.',
+      tx_why_full:'Reinviertes todo lo que obtienes: la ganancia queda exenta.',
+      tx_why_part:'El piso nuevo cuesta menos de lo que obtienes: solo queda exenta la parte que reinviertes.',
+      tx_est_costs:function(v){ return 'Hemos estimado los impuestos y gastos de cuando lo compraste en '+v+' (11% del precio). Pon la cifra real si la tienes.'; },
+      tx_abat_note:'Suponemos que no has usado antes el límite de 400.000 € para esta reducción.',
+      pm_real_l:'Método real: ganancia × parte de suelo × tipo', pm_obj_l:function(c,y){ return 'Método objetivo: catastral del suelo × '+c+' ('+y+') × tipo'; },
+      pm_pay:'Pagas la más baja', pm_none:'Vendes por menos de lo que compraste: no hay plusvalía.',
+      pm_est:'Sin el valor catastral estimamos que el suelo es un 40% del piso y solo con el método real. Añade los valores de tu recibo del IBI: el método objetivo suele salir más barato.',
+      pm_you:function(s){ return 'Tu parte ('+s+')'; },
+      partner_h:'La otra persona, por su parte del piso que vendéis', partner_tax:'IRPF', partner_pm:'Plusvalía', partner_note:'Suponemos que la otra persona cumple los mismos requisitos (vivienda habitual, edad) y que no tiene otras ganancias ese año.',
+      yrs:function(n){ return n===1?'1 año':(n<1?'menos de 1 año':n+' años'); },
+      // coste
+      c_itp:'ITP del piso nuevo', c_buyc:'Notaría, registro y gestoría', c_sellc:'Inmobiliaria y otros gastos de venta', c_cancel:'Comisión por cancelar la hipoteca', c_pm:'Plusvalía municipal', c_irpfh:'IRPF de la venta del piso',
+      c_total:'Total que se queda por el camino', c_nw_h:'Tu patrimonio neto', c_nw_before:'Antes (ahorros + piso − hipoteca)', c_nw_after:'Después (lo que te queda + tu parte del piso − tu hipoteca)', c_nw_diff:'Diferencia',
+      c_nw_diff_note:'La diferencia son los impuestos y gastos, la reforma y el IRPF de las inversiones que vendes.', c_nw_couple:' Si compráis entre dos, también cuenta cómo os repartís el piso nuevo.',
+      // pistas
+      itp_hint:function(r,more){ return 'Pagarías '+r+' de ITP'+(more?' (puede ser algo más en pisos caros)':''); },
+      itp_hint_cat:function(r){ return 'Pagarías '+r+' de ITP: 10% hasta 600.000 €, 11%, 12% y 13% por encima'; },
+      itp_hint_red:function(r){ return 'Aplicamos el tipo reducido: '+r; },
+      cancel_hint:function(p){ return p>0?'Comisión máxima: '+p+' de lo que te queda':'Sin comisión por cancelar'; },
+      coef_hint:function(c,y){ return 'Coeficiente máximo con '+y+': '+c; },
+      buycosts_hint:function(v){ return 'Si lo dejas vacío, estimamos '+v+' (11% del precio)'; },
+      err_incomplete:'Para calcular necesitamos el precio del piso que quieres y el precio al que venderás el tuyo.',
+      share_text:function(v){ return 'Si vendo mi piso y compro otro, me quedarían '+v+'. Calcúlalo tú:'; }
+    },
+    ca:{
+      nav_calc:'Calculadora', nav_how:'Com funciona?',
+      calc_title:'Em puc canviar de casa?', calc_subtitle:'Ven el teu pis, compra’n un altre i mira què et queda a cada pas.',
+      lbl_newPrice:'Preu del pis que vols', lbl_salePrice:'Preu al qual vendràs el teu',
+      lbl_pendingMort:'El que et queda d’hipoteca', tip_pendingMort:'El que encara deus al banc del pis que vens (el capital pendent, el veus a l’app del banc). Es cancel·la amb els diners de la venda. Si no tens hipoteca, deixa-ho buit.',
+      lbl_savings:'Els teus estalvis avui', tip_savings:'Els diners que tens disponibles per a l’operació, sense comptar el pis. Amb ells pagues l’entrada, l’impost i les despeses del pis nou.',
+      ph_newPrice:'p. ex. 350.000', ph_salePrice:'p. ex. 280.000', ph_pendingMort:'p. ex. 110.000', ph_savings:'p. ex. 60.000',
+      ph_reform:'p. ex. 20.000', ph_itpRed:'p. ex. 5', ph_buyPrice:'p. ex. 180.000', ph_buyYear:'p. ex. 2015', ph_buyCostsOld:'p. ex. 20.000',
+      ph_improvements:'p. ex. 10.000', ph_sharesGain:'p. ex. 8.000', ph_otherSavings:'p. ex. 2.000', ph_catSuelo:'p. ex. 40.000', ph_catTotal:'p. ex. 100.000', ph_coef:'automàtic',
+      lbl_order:'Què fas primer?', ord_sell:'Venc i després compro', ord_buy:'Compro i després venc',
+      btn_calc:'Calcular', notice_link:'⚠️ Avís: és una eina orientativa',
+      card_buy:'El pis nou i la hipoteca', card_opt:'opcional', card_sell:'Les despeses de vendre', card_tax:'Impostos de la venda', card_tax_sub:'IRPF i plusvàlua',
+      lbl_ltv:'Finança el banc', tip_ltv:'La part del preu que posa el banc. El més habitual és el 80%; la resta (l’entrada) la poses tu.',
+      lbl_rate:'Interès de la hipoteca', tip_rate:'El que cobra el banc cada any per deixar-te diners. Posa el que t’ofereixin.',
+      lbl_years:'Anys per tornar-la', u_years:'anys',
+      lbl_reform:'Reforma del pis nou', tip_reform:'Si reformaràs abans d’entrar-hi. Es paga just després de comprar. Si no reformes, deixa-ho buit.',
+      sub_itp:'Impost i despeses de la compra',
+      lbl_ccaa:'Comunitat autònoma', tip_ccaa:'En habitatge de segona mà pagues l’ITP (impost de transmissions patrimonials). El fixa cada comunitat.',
+      lbl_itpRed:'Tipus reduït d’ITP', tip_itpRed:'Només si hi tens dret. A Catalunya és del 5% per a joves fins a 35 anys amb rendes baixes, famílies nombroses o monoparentals i persones amb discapacitat, amb requisits de preu: comprova’ls a l’Agència Tributària de Catalunya.',
+      lbl_buyCostPct:'Notaria, registre i gestoria', tip_buyCostPct:'Notaria (0,2%–0,5%), registre (0,1%–0,25%), gestoria i taxació (uns quants centenars d’euros). Les despeses de l’escriptura de la hipoteca les paga el banc des del 2019.',
+      lbl_agency:'Comissió de la immobiliària', tip_agency:'Sol anar del 3% al 5% del preu de venda, i s’hi suma l’IVA (21%). Posa 0 si vens sense agència.', u_vat:'% + IVA',
+      lbl_sellOther:'Altres despeses de la venda', tip_sellOther:'Cancel·lar la hipoteca al registre (notaria, registre i gestoria), el certificat energètic i, a Catalunya, la cèdula d’habitabilitat.',
+      lbl_mortType:'La teva hipoteca actual és', tip_mortType:'El banc et pot cobrar una comissió per cancel·lar-la abans d’hora. Calculem el màxim legal per a hipoteques signades des del juny del 2019. Si és anterior, mira la teva escriptura.',
+      mt_var:'Variable', mt_fix:'Fixa o mixta', mt_none:'Sense comissió per cancel·lar', lbl_mortAge:'Anys que fa que està signada',
+      tax_intro:'Amb el que et va costar el pis estimem el que pagaràs a Hisenda (IRPF) i a l’ajuntament (plusvàlua municipal).',
+      lbl_buyPrice:'El que et va costar el pis', tip_buyPrice:'El preu que consta a l’escriptura de compra, sense impostos ni despeses.',
+      lbl_buyYear:'Any en què el vas comprar',
+      lbl_buyCostsOld:'Impostos i despeses d’aquella compra', tip_buyCostsOld:'L’ITP (o IVA) i la notaria, el registre i la gestoria que vas pagar en comprar-lo. Hisenda et deixa sumar-los al que et va costar, així el guany és menor.',
+      lbl_improvements:'Millores que hi has fet', tip_improvements:'Obres que n’augmenten el valor (reformar la cuina o el bany, canviar finestres…), amb factura. Les reparacions i el manteniment no compten.',
+      lbl_saleYear:'Any en què el vendràs',
+      sub_irpf:'Per a l’IRPF',
+      chk_habitual:'És el teu habitatge habitual des de fa 3 anys o més', chk_habitual_sub:'Si no, no hi ha exempció per reinversió',
+      chk_newHabitual:'El pis nou també serà el teu habitatge habitual', chk_newHabitual_sub:'I el compres com a molt 2 anys abans o després de vendre',
+      chk_age65:'Tinc 65 anys o més', chk_age65_sub:'La venda del teu habitatge habitual no paga IRPF',
+      lbl_sharesGain:'Guany de les inversions que vens', tip_sharesGain:'Si vens fons o accions per pagar l’entrada, posa el que hi guanyes (no el total que vens). Tributa juntament amb la venda del pis.',
+      lbl_otherSavings:'Altres guanys de l’estalvi aquell any', tip_otherSavings:'Interessos, dividends i altres guanys que ja tinguis aquell any. Fan que la venda tributi a un tipus més alt.',
+      sub_pm:'Per a la plusvàlua municipal',
+      lbl_catSuelo:'Valor cadastral del sòl', tip_catSuelo:'Surt al rebut de l’IBI, separat del valor de la construcció.',
+      lbl_catTotal:'Valor cadastral total', tip_catTotal:'També al rebut de l’IBI. Serveix per saber quina part del pis és sòl.',
+      lbl_munRate:'Tipus de l’ajuntament', tip_munRate:'El fixa cada ajuntament a la seva ordenança, com a molt un 30%.',
+      lbl_coef:'Coeficient', tip_coef:'Depèn dels anys que has tingut el pis. Posem el màxim legal des de l’1 de desembre del 2026; el teu ajuntament en pot aplicar un de més baix.',
+      chk_couple:'Comprem entre dos', chk_couple_sub:'Repartim la hipoteca, l’entrada i la reforma',
+      couple_intro:'Posa quina part pagues tu. Les xifres del resultat són les teves.',
+      lbl_downShare:'La teva part de l’entrada i les despeses', lbl_mortShare:'La teva part de la hipoteca', lbl_reformShare:'La teva part de la reforma',
+      lbl_oldShare:'La teva part del pis que vens', tip_oldShare:'Si el pis que vens també és de les dues persones, cadascuna paga els seus impostos per la seva part.',
+      kpi_mort:'Hipoteca nova', kpi_cost:'Et costa canviar-te', tip_kpi_cost:'Impostos i despeses de comprar i vendre, sense comptar la reforma. Són els diners que es queden pel camí.',
+      share_btn:'🔗 Compartir el meu càlcul', copied:'Enllaç copiat!', share_note:'L’enllaç inclou les xifres que has posat, perquè qui l’obri vegi el mateix càlcul.',
+      steps_title:'Els teus diners, pas a pas', tax_title:'Impostos de la venda', cost_title:'El que et costa canviar-te',
+      cost_note:'El patrimoni net és el que tens menys el que deus: els diners, més la part del pis que és teva, menys la hipoteca. La reforma es compta com una despesa, encara que pot pujar el valor del pis.',
+      home_link:'Et donaran aquesta hipoteca? Comprova-ho amb SumaCells Home',
+      disclaimer:'SumaCells Swap és una eina orientativa per entendre els números de canviar de casa. No és assessorament financer ni fiscal: els impostos depenen de la teva situació, de la teva comunitat autònoma i del teu ajuntament, i les normes canvien. Abans de signar, consulta la teva gestoria o un assessor. Les teves dades es calculen al navegador i no es desen; fem servir Umami Analytics (sense galetes ni dades personals) només per comptar visites.',
+      how_title:'Com funciona?', how_subtitle:'Canviar de casa en passos senzills. Toca cada apartat per ampliar-lo.',
+      how1_t:'1 · Vendre primer o comprar primer?',
+      how1_p1:'Si vens primer, saps exactament amb quants diners comptes, però potser hauràs de viure de lloguer uns mesos.',
+      how1_p2:'Si compres primer, et mudes sense presses, però has de pagar l’entrada, l’impost i les despeses del pis nou abans de cobrar el teu: amb els teus estalvis o amb un préstec pont. La calculadora t’ensenya els diners que tens després de cada pas en tots dos ordres.',
+      how2_t:'2 · L’IRPF de la venda i l’exempció per reinversió',
+      how2_p1:'El guany de vendre el teu habitatge habitual (el que has viscut almenys 3 anys) no paga IRPF si reinverteixes en un altre habitatge habitual en els 2 anys anteriors o posteriors.',
+      how2_p2:'El que compta és el que obtens menys la hipoteca que cancel·les: si el pis nou costa almenys això, el guany queda exempt del tot; si costa menys, només una part. Amb 65 anys o més és exempt sempre. La part que no queda exempta tributa a la base de l’estalvi, del 19% al 30%.',
+      how2_ex:'Exemple: vens per 390.000 €, pagues 10.000 € de despeses i cancel·les 40.000 € d’hipoteca: obtens 340.000 €. Si el pis nou costa 200.000 €, reinverteixes un 59% i només queda exempta aquesta part del guany.',
+      how3_t:'3 · La plusvàlua municipal',
+      how3_p1:'És un impost de l’ajuntament sobre la pujada de valor del sòl. Hi ha dues maneres de calcular-la i pagues la més baixa: l’objectiva (valor cadastral del sòl × un coeficient segons els anys que has tingut el pis × el tipus de l’ajuntament, com a molt un 30%) i la real (el que has guanyat segons les escriptures × la part que és sòl × el tipus).',
+      how3_p2:'Si vens per menys del que vas comprar, no es paga. Es paga el mes següent a la venda, així que la comptem en aquest pas.',
+      how4_t:'4 · Les despeses de vendre',
+      how4_p1:'La comissió de la immobiliària si la fas servir (sol anar del 3% al 5% més IVA), cancel·lar la hipoteca al registre, el certificat energètic i, en algunes comunitats, la cèdula d’habitabilitat.',
+      how4_p2:'Si cancel·les la hipoteca abans d’hora, el banc pot cobrar una comissió amb un límit legal: en variable, un 0,25% els 3 primers anys o un 0,15% els 5 primers; en fixa, un 2% els 10 primers anys i un 1,5% després.',
+      how5_t:'5 · Els impostos i les despeses del pis nou',
+      how5_p1:'En habitatge de segona mà, l’impost de transmissions patrimonials (ITP), que depèn de la comunitat autònoma: a Catalunya, un 10% fins a 600.000 € (amb trams més alts per a pisos cars) i un 5% en alguns casos, com joves o famílies nombroses.',
+      how5_p2:'A més, notaria, registre, gestoria i taxació, al voltant d’un 1% del preu. El banc no finança res d’això: surt de la teva butxaca, igual que l’entrada.',
+      hero_left:'Després del canvi et quedaran', hero_short:'Després del canvi et faltaran',
+      hero_sub:function(m,c){ return 'amb una hipoteca de '+m+' ('+c+' al mes)'; },
+      hero_sub_nomort:'sense hipoteca nova', hero_pretax:' · encara sense els impostos de la venda',
+      bar_lbl:'Et quedaran',
+      mort_note:function(pct,y){ return pct+'% del preu · '+y+' anys'; },
+      mort_note_you:function(m){ return 'la teva part: '+m; },
+      cost_note_k:function(pct){ return pct+' del preu del pis nou'; },
+      n_ok_t:'Et n’hi ha prou a tots els passos', n_ok_p:function(min){ return 'En el moment més just et queden '+min+'. Guarda un coixí per a imprevistos i per als mesos entre la venda i la compra.'; },
+      n_bridge_t:'Necessitaràs un pont', n_bridge_p:function(gap,when){ return 'Entre '+when+' et falten fins a '+gap+'. Pots demanar un préstec pont, negociar les dates amb el comprador o vendre primer.'; },
+      n_short_t:'No n’hi ha prou', n_short_p:function(gap){ return 'Al final et falten '+gap+'. Prova amb un pis més barat, una hipoteca més alta o una reforma més petita.'; },
+      n_negsale_t:'La venda no cobreix la teva hipoteca', n_negsale_p:'El que et queda d’hipoteca i les despeses superen el preu de venda: hauràs de posar-hi la diferència.',
+      when_buy_sell:'la compra i la venda', when_sell_buy:'la venda i la compra',
+      st_sell:'Vens el teu pis', st_buy:'Compres el pis nou', st_reform:'Reformes', st_irpf:'Declaració de la renda',
+      st_when_irpf:function(y){ return 'al juny del '+y; }, st_start:'Els teus estalvis avui', st_after:'Et queden',
+      it_sale:'Preu de venda', it_pend:'Cancel·les la hipoteca', it_sellc:'Immobiliària i altres despeses', it_cancel:'Comissió del banc per cancel·lar', it_pm:'Plusvàlua municipal',
+      it_down:'Entrada', it_itp:'ITP (impost de compra)', it_buyc:'Notaria, registre i gestoria', it_reform:'Reforma', it_irpf:'IRPF de la venda', it_irpfh:'IRPF de la venda del pis',
+      steps_note_share:function(s){ return 'Xifres de la teva part: '+s+'.'; },
+      steps_note_ord_sell:'Mentre no compres, els diners de la venda poden estar en un compte remunerat. No ho comptem.',
+      steps_note_ord_buy:'Si compres primer, durant uns mesos pagues alhora la hipoteca nova i la que et queda del pis actual.',
+      tx_pending:'Afegeix <b>el que et va costar el pis</b> i l’any a «Impostos de la venda» per estimar l’IRPF i la plusvàlua.',
+      tx_irpf_h:'IRPF · guany de la venda', tx_pm_h:'Plusvàlua municipal',
+      tx_vt:'Vens per (menys despeses i plusvàlua)', tx_va:'Et va costar (amb impostos, despeses i millores)', tx_gain:'Guany', tx_loss:'No hi ha guany: no pagues IRPF per la venda',
+      tx_abat:'Reducció per comprar abans del 1995', tx_obtained:'El que obtens (menys la hipoteca que cancel·les)', tx_reinvest:'El que reinverteixes al pis nou',
+      tx_ex:function(p){ return 'Part exempta ('+p+')'; }, tx_taxable:'Guany que tributa', tx_tax:'IRPF que pagues pel pis', tx_tax_sh:'IRPF per les inversions que vens',
+      tx_why_age:'Amb 65 anys o més, la venda del teu habitatge habitual és exempta del tot.',
+      tx_why_nohab:'Si no és el teu habitatge habitual des de fa 3 anys, no hi ha exempció per reinversió: tot el guany tributa.',
+      tx_why_nonew:'Si el pis nou no serà el teu habitatge habitual, no hi ha exempció per reinversió.',
+      tx_why_full:'Reinverteixes tot el que obtens: el guany queda exempt.',
+      tx_why_part:'El pis nou costa menys del que obtens: només queda exempta la part que reinverteixes.',
+      tx_est_costs:function(v){ return 'Hem estimat els impostos i les despeses de quan el vas comprar en '+v+' (11% del preu). Posa la xifra real si la tens.'; },
+      tx_abat_note:'Suposem que no has fet servir abans el límit de 400.000 € per a aquesta reducció.',
+      pm_real_l:'Mètode real: guany × part de sòl × tipus', pm_obj_l:function(c,y){ return 'Mètode objectiu: cadastral del sòl × '+c+' ('+y+') × tipus'; },
+      pm_pay:'Pagues la més baixa', pm_none:'Vens per menys del que vas comprar: no hi ha plusvàlua.',
+      pm_est:'Sense el valor cadastral estimem que el sòl és un 40% del pis i només amb el mètode real. Afegeix els valors del rebut de l’IBI: el mètode objectiu sol sortir més barat.',
+      pm_you:function(s){ return 'La teva part ('+s+')'; },
+      partner_h:'L’altra persona, per la seva part del pis que veneu', partner_tax:'IRPF', partner_pm:'Plusvàlua', partner_note:'Suposem que l’altra persona compleix els mateixos requisits (habitatge habitual, edat) i que no té altres guanys aquell any.',
+      yrs:function(n){ return n===1?'1 any':(n<1?'menys d’1 any':n+' anys'); },
+      c_itp:'ITP del pis nou', c_buyc:'Notaria, registre i gestoria', c_sellc:'Immobiliària i altres despeses de venda', c_cancel:'Comissió per cancel·lar la hipoteca', c_pm:'Plusvàlua municipal', c_irpfh:'IRPF de la venda del pis',
+      c_total:'Total que es queda pel camí', c_nw_h:'El teu patrimoni net', c_nw_before:'Abans (estalvis + pis − hipoteca)', c_nw_after:'Després (el que et queda + la teva part del pis − la teva hipoteca)', c_nw_diff:'Diferència',
+      c_nw_diff_note:'La diferència són els impostos i les despeses, la reforma i l’IRPF de les inversions que vens.', c_nw_couple:' Si compreu entre dos, també compta com us repartiu el pis nou.',
+      itp_hint:function(r,more){ return 'Pagaries '+r+' d’ITP'+(more?' (pot ser una mica més en pisos cars)':''); },
+      itp_hint_cat:function(r){ return 'Pagaries '+r+' d’ITP: 10% fins a 600.000 €, 11%, 12% i 13% per sobre'; },
+      itp_hint_red:function(r){ return 'Apliquem el tipus reduït: '+r; },
+      cancel_hint:function(p){ return p>0?'Comissió màxima: '+p+' del que et queda':'Sense comissió per cancel·lar'; },
+      coef_hint:function(c,y){ return 'Coeficient màxim amb '+y+': '+c; },
+      buycosts_hint:function(v){ return 'Si ho deixes buit, estimem '+v+' (11% del preu)'; },
+      err_incomplete:'Per calcular necessitem el preu del pis que vols i el preu al qual vendràs el teu.',
+      share_text:function(v){ return 'Si venc el meu pis i en compro un altre, em quedarien '+v+'. Calcula-ho tu:'; }
+    },
+    en:{
+      nav_calc:'Calculator', nav_how:'How it works',
+      calc_title:'Can I move to a new home?', calc_subtitle:'Sell your flat, buy another and see what you have left at each step.',
+      lbl_newPrice:'Price of the flat you want', lbl_salePrice:'Price you’ll sell yours for',
+      lbl_pendingMort:'Mortgage you still owe', tip_pendingMort:'What you still owe the bank on the flat you sell (the outstanding principal, shown in your bank’s app). It’s paid off with the sale money. If you have no mortgage, leave it empty.',
+      lbl_savings:'Your savings today', tip_savings:'The money you have available for the move, not counting the flat. It pays the deposit, the tax and the costs of the new flat.',
+      ph_newPrice:'e.g. 350,000', ph_salePrice:'e.g. 280,000', ph_pendingMort:'e.g. 110,000', ph_savings:'e.g. 60,000',
+      ph_reform:'e.g. 20,000', ph_itpRed:'e.g. 5', ph_buyPrice:'e.g. 180,000', ph_buyYear:'e.g. 2015', ph_buyCostsOld:'e.g. 20,000',
+      ph_improvements:'e.g. 10,000', ph_sharesGain:'e.g. 8,000', ph_otherSavings:'e.g. 2,000', ph_catSuelo:'e.g. 40,000', ph_catTotal:'e.g. 100,000', ph_coef:'automatic',
+      lbl_order:'What do you do first?', ord_sell:'Sell, then buy', ord_buy:'Buy, then sell',
+      btn_calc:'Calculate', notice_link:'⚠️ Note: this is a guidance tool',
+      card_buy:'The new flat and the mortgage', card_opt:'optional', card_sell:'The costs of selling', card_tax:'Taxes on the sale', card_tax_sub:'income tax and plusvalía',
+      lbl_ltv:'The bank finances', tip_ltv:'The share of the price the bank lends. 80% is usual; you pay the rest (the deposit).',
+      lbl_rate:'Mortgage interest', tip_rate:'What the bank charges per year to lend you money. Use the rate you’re offered.',
+      lbl_years:'Years to repay', u_years:'years',
+      lbl_reform:'Renovating the new flat', tip_reform:'If you’ll renovate before moving in. It’s paid right after buying. If not, leave it empty.',
+      sub_itp:'Tax and costs of buying',
+      lbl_ccaa:'Region', tip_ccaa:'On a second-hand home you pay ITP (property transfer tax). Each region sets it.',
+      lbl_itpRed:'Reduced ITP rate', tip_itpRed:'Only if you qualify. In Catalonia it’s 5% for people up to 35 with low income, large or single-parent families and people with disabilities, with price limits: check the requirements with the Catalan Tax Agency.',
+      lbl_buyCostPct:'Notary, registry and agency', tip_buyCostPct:'Notary (0.2%–0.5%), land registry (0.1%–0.25%), paperwork agency and valuation (a few hundred euros). Since 2019 the bank pays for the mortgage deed.',
+      lbl_agency:'Estate agent’s fee', tip_agency:'Usually 3% to 5% of the sale price, plus VAT (21%). Use 0 if you sell without an agent.', u_vat:'% + VAT',
+      lbl_sellOther:'Other selling costs', tip_sellOther:'Cancelling the mortgage at the land registry (notary, registry and agency), the energy certificate and, in Catalonia, the habitability certificate.',
+      lbl_mortType:'Your current mortgage is', tip_mortType:'The bank may charge a fee for paying it off early. We use the legal maximum for mortgages signed since June 2019. If yours is older, check your deed.',
+      mt_var:'Variable', mt_fix:'Fixed or mixed', mt_none:'No early repayment fee', lbl_mortAge:'Years since you signed it',
+      tax_intro:'With what your flat cost you, we estimate what you’ll pay the tax office (income tax) and the city council (plusvalía).',
+      lbl_buyPrice:'What your flat cost you', tip_buyPrice:'The price on the purchase deed, without taxes or costs.',
+      lbl_buyYear:'Year you bought it',
+      lbl_buyCostsOld:'Taxes and costs of that purchase', tip_buyCostsOld:'The ITP (or VAT) and the notary, registry and agency you paid when you bought it. The tax office lets you add them to what it cost, so the gain is smaller.',
+      lbl_improvements:'Improvements you’ve made', tip_improvements:'Works that add value (new kitchen or bathroom, new windows…), with invoices. Repairs and upkeep don’t count.',
+      lbl_saleYear:'Year you’ll sell it',
+      sub_irpf:'For income tax',
+      chk_habitual:'It’s been your main home for 3 years or more', chk_habitual_sub:'If not, there’s no reinvestment exemption',
+      chk_newHabitual:'The new flat will also be your main home', chk_newHabitual_sub:'And you buy it at most 2 years before or after selling',
+      chk_age65:'I’m 65 or older', chk_age65_sub:'Selling your main home pays no income tax',
+      lbl_sharesGain:'Gain on investments you sell', tip_sharesGain:'If you sell funds or shares to pay the deposit, enter the gain (not the total you sell). It’s taxed together with the flat.',
+      lbl_otherSavings:'Other savings income that year', tip_otherSavings:'Interest, dividends and other gains you already have that year. They push the sale into a higher rate.',
+      sub_pm:'For the plusvalía (municipal tax)',
+      lbl_catSuelo:'Land cadastral value', tip_catSuelo:'It’s on your IBI (property tax) bill, separate from the building value.',
+      lbl_catTotal:'Total cadastral value', tip_catTotal:'Also on the IBI bill. It tells us what share of the flat is land.',
+      lbl_munRate:'City council rate', tip_munRate:'Each council sets it in its bylaw, up to 30%.',
+      lbl_coef:'Coefficient', tip_coef:'It depends on how many years you’ve owned the flat. We use the legal maximum from 1 December 2026; your council may apply a lower one.',
+      chk_couple:'We’re buying together', chk_couple_sub:'We split the mortgage, the deposit and the renovation',
+      couple_intro:'Enter the share you pay. The results show your figures.',
+      lbl_downShare:'Your share of the deposit and costs', lbl_mortShare:'Your share of the mortgage', lbl_reformShare:'Your share of the renovation',
+      lbl_oldShare:'Your share of the flat you sell', tip_oldShare:'If the flat you sell is also owned by both, each pays their own taxes on their share.',
+      kpi_mort:'New mortgage', kpi_cost:'Moving costs you', tip_kpi_cost:'Taxes and costs of buying and selling, not counting the renovation. It’s the money lost along the way.',
+      share_btn:'🔗 Share my calculation', copied:'Link copied!', share_note:'The link includes the figures you entered, so whoever opens it sees the same calculation.',
+      steps_title:'Your money, step by step', tax_title:'Taxes on the sale', cost_title:'What moving costs you',
+      cost_note:'Net worth is what you have minus what you owe: your money, plus your share of the flat, minus the mortgage. The renovation counts as a cost, although it may raise the flat’s value.',
+      home_link:'Will the bank lend you that? Check with SumaCells Home',
+      disclaimer:'SumaCells Swap is a guidance tool to understand the numbers of moving home. It is not financial or tax advice: taxes depend on your situation, your region and your city council, and rules change. Before signing, check with your tax adviser. Your data is calculated in your browser and not stored; we use Umami Analytics (no cookies or personal data) only to count visits.',
+      how_title:'How it works', how_subtitle:'Moving home in simple steps. Tap each section to expand it.',
+      how1_t:'1 · Sell first or buy first?',
+      how1_p1:'If you sell first, you know exactly how much money you have, but you may need to rent for a few months.',
+      how1_p2:'If you buy first, you move without rushing, but you must pay the deposit, the tax and the costs of the new flat before you get paid for yours: from your savings or with a bridging loan. The calculator shows the money you have after each step in both orders.',
+      how2_t:'2 · Income tax on the sale and the reinvestment exemption',
+      how2_p1:'The gain on selling your main home (lived in for at least 3 years) pays no income tax if you reinvest in another main home within 2 years before or after.',
+      how2_p2:'What counts is what you get minus the mortgage you pay off: if the new flat costs at least that, the whole gain is exempt; if it costs less, only part of it. At 65 or older it’s always exempt. The non-exempt part is taxed as savings income, at 19% to 30%.',
+      how2_ex:'Example: you sell for €390,000, pay €10,000 in costs and pay off €40,000 of mortgage: you get €340,000. If the new flat costs €200,000, you reinvest 59% and only that share of the gain is exempt.',
+      how3_t:'3 · The plusvalía (municipal tax)',
+      how3_p1:'It’s a city council tax on the rise in land value. There are two ways to calculate it and you pay the lower one: the objective one (land cadastral value × a coefficient by years owned × the council rate, up to 30%) and the real one (your gain according to the deeds × the share that is land × the rate).',
+      how3_p2:'If you sell for less than you paid, it isn’t due. It’s paid the month after the sale, so we count it in that step.',
+      how4_t:'4 · The costs of selling',
+      how4_p1:'The estate agent’s fee if you use one (usually 3% to 5% plus VAT), cancelling the mortgage at the land registry, the energy certificate and, in some regions, the habitability certificate.',
+      how4_p2:'If you pay off the mortgage early, the bank may charge a fee with a legal cap: on variable rate, 0.25% in the first 3 years or 0.15% in the first 5; on fixed rate, 2% in the first 10 years and 1.5% after.',
+      how5_t:'5 · Taxes and costs of the new flat',
+      how5_p1:'On a second-hand home, the property transfer tax (ITP), which depends on the region: in Catalonia, 10% up to €600,000 (higher bands for expensive flats) and 5% in some cases, such as young people or large families.',
+      how5_p2:'Plus notary, registry, agency and valuation, around 1% of the price. The bank doesn’t finance any of this: it comes out of your pocket, like the deposit.',
+      hero_left:'After the move you’ll have', hero_short:'After the move you’ll be short',
+      hero_sub:function(m,c){ return 'with a '+m+' mortgage ('+c+' a month)'; },
+      hero_sub_nomort:'with no new mortgage', hero_pretax:' · not yet counting taxes on the sale',
+      bar_lbl:'You’ll have',
+      mort_note:function(pct,y){ return pct+'% of the price · '+y+' years'; },
+      mort_note_you:function(m){ return 'your share: '+m; },
+      cost_note_k:function(pct){ return pct+' of the new flat’s price'; },
+      n_ok_t:'You have enough at every step', n_ok_p:function(min){ return 'At the tightest point you have '+min+' left. Keep a cushion for surprises and for the months between selling and buying.'; },
+      n_bridge_t:'You’ll need a bridge', n_bridge_p:function(gap,when){ return 'Between '+when+' you’re up to '+gap+' short. You could take a bridging loan, agree dates with the buyer or sell first.'; },
+      n_short_t:'It doesn’t add up', n_short_p:function(gap){ return 'At the end you’re '+gap+' short. Try a cheaper flat, a bigger mortgage or a smaller renovation.'; },
+      n_negsale_t:'The sale doesn’t cover your mortgage', n_negsale_p:'What you owe plus the costs is more than the sale price: you’ll have to cover the difference.',
+      when_buy_sell:'buying and selling', when_sell_buy:'selling and buying',
+      st_sell:'You sell your flat', st_buy:'You buy the new flat', st_reform:'You renovate', st_irpf:'Income tax return',
+      st_when_irpf:function(y){ return 'in June '+y; }, st_start:'Your savings today', st_after:'You have left',
+      it_sale:'Sale price', it_pend:'You pay off your mortgage', it_sellc:'Estate agent and other costs', it_cancel:'Bank’s early repayment fee', it_pm:'Plusvalía (municipal tax)',
+      it_down:'Deposit', it_itp:'ITP (purchase tax)', it_buyc:'Notary, registry and agency', it_reform:'Renovation', it_irpf:'Income tax on the sale', it_irpfh:'Income tax on the flat',
+      steps_note_share:function(s){ return 'Figures for your share: '+s+'.'; },
+      steps_note_ord_sell:'Until you buy, the sale money could sit in an interest-bearing account. We don’t count that.',
+      steps_note_ord_buy:'If you buy first, for a few months you pay both the new mortgage and what’s left on your current one.',
+      tx_pending:'Add <b>what your flat cost you</b> and the year under “Taxes on the sale” to estimate income tax and the plusvalía.',
+      tx_irpf_h:'Income tax · gain on the sale', tx_pm_h:'Plusvalía (municipal tax)',
+      tx_vt:'You sell for (minus costs and plusvalía)', tx_va:'It cost you (with taxes, costs and improvements)', tx_gain:'Gain', tx_loss:'There’s no gain: no income tax on the sale',
+      tx_abat:'Reduction for buying before 1995', tx_obtained:'What you get (minus the mortgage you pay off)', tx_reinvest:'What you reinvest in the new flat',
+      tx_ex:function(p){ return 'Exempt part ('+p+')'; }, tx_taxable:'Taxable gain', tx_tax:'Income tax on the flat', tx_tax_sh:'Income tax on the investments you sell',
+      tx_why_age:'At 65 or older, selling your main home is fully exempt.',
+      tx_why_nohab:'If it hasn’t been your main home for 3 years, there’s no reinvestment exemption: the whole gain is taxed.',
+      tx_why_nonew:'If the new flat won’t be your main home, there’s no reinvestment exemption.',
+      tx_why_full:'You reinvest everything you get: the gain is exempt.',
+      tx_why_part:'The new flat costs less than what you get: only the share you reinvest is exempt.',
+      tx_est_costs:function(v){ return 'We estimated the taxes and costs of when you bought it at '+v+' (11% of the price). Enter the real figure if you have it.'; },
+      tx_abat_note:'We assume you haven’t used the €400,000 limit for this reduction before.',
+      pm_real_l:'Real method: gain × land share × rate', pm_obj_l:function(c,y){ return 'Objective method: land cadastral × '+c+' ('+y+') × rate'; },
+      pm_pay:'You pay the lower one', pm_none:'You sell for less than you paid: no plusvalía.',
+      pm_est:'Without the cadastral value we assume land is 40% of the flat and use only the real method. Add the values from your IBI bill: the objective method is often cheaper.',
+      pm_you:function(s){ return 'Your share ('+s+')'; },
+      partner_h:'The other person, on their share of the flat you sell', partner_tax:'Income tax', partner_pm:'Plusvalía', partner_note:'We assume the other person meets the same requirements (main home, age) and has no other gains that year.',
+      yrs:function(n){ return n===1?'1 year':(n<1?'under 1 year':n+' years'); },
+      c_itp:'ITP on the new flat', c_buyc:'Notary, registry and agency', c_sellc:'Estate agent and other selling costs', c_cancel:'Early repayment fee', c_pm:'Plusvalía (municipal tax)', c_irpfh:'Income tax on the flat',
+      c_total:'Total lost along the way', c_nw_h:'Your net worth', c_nw_before:'Before (savings + flat − mortgage)', c_nw_after:'After (what you have left + your share of the flat − your mortgage)', c_nw_diff:'Difference',
+      c_nw_diff_note:'The difference is the taxes and costs, the renovation and the income tax on the investments you sell.', c_nw_couple:' If you buy together, how you split the new flat also counts.',
+      itp_hint:function(r,more){ return 'You’d pay '+r+' in ITP'+(more?' (it may be a bit more on expensive flats)':''); },
+      itp_hint_cat:function(r){ return 'You’d pay '+r+' in ITP: 10% up to €600,000, then 11%, 12% and 13%'; },
+      itp_hint_red:function(r){ return 'Using the reduced rate: '+r; },
+      cancel_hint:function(p){ return p>0?'Maximum fee: '+p+' of what you owe':'No early repayment fee'; },
+      coef_hint:function(c,y){ return 'Maximum coefficient for '+y+': '+c; },
+      buycosts_hint:function(v){ return 'If you leave it empty, we estimate '+v+' (11% of the price)'; },
+      err_incomplete:'To calculate we need the price of the flat you want and the price you’ll sell yours for.',
+      share_text:function(v){ return 'If I sell my flat and buy another, I’d have '+v+' left. Work yours out:'; }
+    }
+  };
+
+  var LOCALE={es:'es-ES',ca:'ca-ES',en:'en-IE'};
+  var currentLang='es';
+  function L(){ return T[currentLang]; }
+  var $=function(id){ return document.getElementById(id); };
+  function eur0(){ return new Intl.NumberFormat(LOCALE[currentLang],{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'}); }
+  function eur(x){ return eur0().format(Math.round(x)); }                    // importe ya redondeado
+  function eurS(x){ return (x<0?'− ':'')+eur(Math.abs(x)); }
+  function pct(x,d){ var s=(Math.round(x*Math.pow(10,d||0)*100)/Math.pow(10,d||0)).toString(); return (currentLang==='en'?s:s.replace('.',','))+'%'; }
+  function dec(x){ var s=(Math.round(x*100)/100).toFixed(2); return currentLang==='en'?s:s.replace('.',','); }
+  function parseNum(str){
+    if(str==null) return 0;
+    var s=(''+str).replace(/[^0-9.,\-]/g,'');
+    if(s.indexOf(',')>=0){ s=s.replace(/\./g,'').replace(',','.'); }
+    else { var parts=s.split('.'); if(parts.length>2 || (parts.length===2 && parts[1].length===3)) s=s.replace(/\./g,''); }
+    var n=parseFloat(s); return isFinite(n)?n:0;
+  }
+  function groupThousands(s){ return s.replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+
+  /* ===================== Navegación / idioma ===================== */
+  window.showPage=function(p){
+    document.querySelectorAll('.page').forEach(function(el){ el.classList.remove('active'); });
+    $('page-'+p).classList.add('active');
+    $('nav-calc').classList.toggle('active',p==='calc');
+    $('nav-how').classList.toggle('active',p==='how');
+    window.scrollTo(0,0);
+  };
+  function applyStatic(){
+    document.querySelectorAll('[data-i18n]').forEach(function(el){ var v=L()[el.getAttribute('data-i18n')]; if(typeof v==='string') el.textContent=v; });
+    document.querySelectorAll('[data-ph]').forEach(function(el){ var v=L()[el.getAttribute('data-ph')]; if(typeof v==='string') el.placeholder=v; });
+    fillCCAA();
+  }
+  window.setLang=function(l){
+    if(!T[l]) l='es';
+    currentLang=l; document.documentElement.lang=l;
+    applyStatic(); refreshHints(); if(calculated) calc();
+  };
+
+  /* ===================== Comunidad autónoma ===================== */
+  var CCAA_ORDER=['and','ara','ast','bal','can','cnt','clm','cyl','cat','val','ext','gal','mad','mur','rio','nav','pva','ceu'];
+  function fillCCAA(){
+    var sel=$('ccaa'), cur=sel.value||'cat';
+    sel.innerHTML=CCAA_ORDER.map(function(k){
+      var n=SwapModel.CCAA[k].n; if(k==='cat' && currentLang==='ca') n='Catalunya'; if(k==='cat' && currentLang==='en') n='Catalonia';
+      return '<option value="'+k+'">'+n+'</option>';
+    }).join('');
+    sel.value=cur;
+  }
+
+  /* ===================== Orden de los pasos ===================== */
+  var order='sell';
+  window.setOrder=function(o){
+    order=o==='buy'?'buy':'sell';
+    $('ordSell').classList.toggle('on',order==='sell'); $('ordSell').setAttribute('aria-pressed',order==='sell');
+    $('ordBuy').classList.toggle('on',order==='buy'); $('ordBuy').setAttribute('aria-pressed',order==='buy');
+    onEdit();
+  };
+
+  /* ===================== Plegables, tooltips, ayudas ===================== */
+  document.querySelectorAll('.collapsible > .card-title').forEach(function(tog){
+    var card=tog.parentElement;
+    function toggle(){ card.classList.toggle('open'); tog.setAttribute('aria-expanded',card.classList.contains('open')); }
+    tog.setAttribute('aria-expanded','false');
+    tog.addEventListener('click',toggle);
+    tog.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
+  });
+  document.querySelectorAll('[data-edu] .edu-trigger').forEach(function(tr){ tr.addEventListener('click',function(){ tr.parentElement.classList.toggle('open'); }); });
+  document.querySelectorAll('.info-icon').forEach(function(ic){
+    ic.addEventListener('click',function(e){
+      e.stopPropagation(); e.preventDefault();
+      var open=ic.classList.contains('show');
+      document.querySelectorAll('.info-icon.show').forEach(function(o){ o.classList.remove('show'); });
+      if(!open) ic.classList.add('show');
+    });
+  });
+  document.addEventListener('click',function(){ document.querySelectorAll('.info-icon.show').forEach(function(o){ o.classList.remove('show'); }); });
+
+  /* ===================== Entradas ===================== */
+  var MONEY=['newPrice','salePrice','pendingMort','savings','reform','sellOther','buyPrice','buyCostsOld','improvements','sharesGain','otherSavings','catSuelo','catTotal'];
+  var PCT=['ltv','rate','itpRed','buyCostPct','agencyPct','munRate','downShare','mortShare','reformShare','oldShare'];
+  var INTS=['years','mortAge','buyYear','saleYear'];
+  var DEC=['coef'];
+  var CHK=['habitual','newHabitual','age65','couple'];
+  var SEL=['ccaa','mortType'];
+  function readInputs(){
+    var v=function(id){ return parseNum($(id).value); };
+    var share=function(id){ return Math.min(100,Math.max(0,v(id)))/100; };
+    return {
+      newPrice:v('newPrice'), salePrice:v('salePrice'), pendingMort:v('pendingMort'), savings:v('savings'), order:order,
+      ltv:Math.min(100,Math.max(0,v('ltv')))/100, rate:v('rate')/100, years:Math.max(1,v('years')||30), reform:v('reform'),
+      ccaa:$('ccaa').value, itpRed:v('itpRed')/100, buyCostPct:v('buyCostPct')/100,
+      agencyPct:v('agencyPct')/100, sellOther:v('sellOther'), mortType:$('mortType').value, mortAge:v('mortAge'),
+      buyPrice:v('buyPrice'), buyYear:Math.round(v('buyYear')), buyCostsOld:v('buyCostsOld'), improvements:v('improvements'), saleYear:Math.round(v('saleYear'))||2027,
+      habitual:$('habitual').checked, newHabitual:$('newHabitual').checked, age65:$('age65').checked,
+      sharesGain:v('sharesGain'), otherSavings:v('otherSavings'),
+      catSuelo:v('catSuelo'), catTotal:v('catTotal'), munRate:Math.min(30,v('munRate'))/100, coef:v('coef'),
+      couple:$('couple').checked, downShare:share('downShare'), mortShare:share('mortShare'), reformShare:share('reformShare'), oldShare:share('oldShare')
+    };
+  }
+  var calculated=false;
+  function onEdit(){ showErr(''); refreshHints(); if(calculated) calc(); }
+  MONEY.concat(PCT,INTS,DEC).forEach(function(id){ $(id).addEventListener('input',onEdit); });
+  MONEY.forEach(function(id){
+    var el=$(id);
+    el.addEventListener('blur',function(){ var n=Math.round(parseNum(el.value)); el.value=n?groupThousands(''+n):''; });
+  });
+  SEL.concat(CHK).forEach(function(id){ $(id).addEventListener('change',onEdit); });
+  $('couple').addEventListener('change',function(){ $('coupleWrap').classList.toggle('hidden',!this.checked); });
+
+  // Pistas en vivo bajo algunos campos (también antes de calcular)
+  function refreshHints(){
+    var p=readInputs(), l=L();
+    var c=SwapModel.CCAA[p.ccaa]||SwapModel.CCAA.cat;
+    var price=p.newPrice>0?p.newPrice:350000;
+    var amt=SwapModel.itp(p.ccaa,price,p.itpRed);
+    var eff=amt/price;
+    $('itpHint').textContent = p.itpRed>0 ? l.itp_hint_red(pct(p.itpRed,1))
+      : (p.ccaa==='cat' ? l.itp_hint_cat(pct(eff,2)) : l.itp_hint(pct(eff,2),!!c.more));
+    var cp=SwapModel.cancelPct(p.mortType,p.mortAge);
+    $('cancelHint').textContent=l.cancel_hint(cp>0?pct(cp,2):0);
+    if(p.buyPrice>0 && p.buyYear>0){
+      var yrs=Math.max(0,p.saleYear-p.buyYear);
+      $('coefHint').textContent=l.coef_hint(dec(SwapModel.coefFor(yrs)),l.yrs(yrs));
+    } else $('coefHint').textContent='';
+    $('buyCostsHint').textContent=(p.buyPrice>0 && !(p.buyCostsOld>0))?l.buycosts_hint(eur(p.buyPrice*.11)):'';
+  }
+
+  /* ===================== Calcular ===================== */
+  var trackNext=false;
+  function showLegal(){ $('legalWrap').style.display=''; }
+  window.showNotice=function(){ showLegal(); $('legalWrap').scrollIntoView({behavior:'smooth',block:'center'}); };
+  function showErr(m){ var b=$('errBox'); if(m){ b.textContent=m; b.classList.add('show'); } else b.classList.remove('show'); }
+
+  window.doCalculate=function(){
+    var p=readInputs();
+    if(!(p.newPrice>0) || !(p.salePrice>0)){
+      showErr(L().err_incomplete);
+      AstroUX.markMissing([!(p.newPrice>0)?$('newPrice'):null, !(p.salePrice>0)?$('salePrice'):null]);
+      return;
+    }
+    calculated=true; trackNext=true;
+    calc();
+    showLegal(); $('feedbackWrap').style.display='';
+    $('results').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+
+  var last=null;
+  function calc(){
+    showErr('');
+    var p=readInputs();
+    if(!(p.newPrice>0) || !(p.salePrice>0)){ $('results').classList.add('hidden'); AstroUX.clearResult(); last=null; return; }
+    var o=SwapModel.run(p), l=L();
+    last=o;
+
+    // ---- Pasos: cada importe se redondea UNA vez y los saldos se derivan ----
+    var bal=Math.round(p.savings), minBal=bal, minAt=null, html='';
+    html+='<div class="row bal"><span class="l">'+l.st_start+'</span><span class="v">'+eurS(bal)+'</span></div>';
+    var stepNames={sell:l.st_sell,buy:l.st_buy,reform:l.st_reform,irpf:l.st_irpf};
+    var itemNames={sale:l.it_sale,pend:l.it_pend,sellc:l.it_sellc,cancel:l.it_cancel,pm:l.it_pm,down:l.it_down,itp:l.it_itp,buyc:l.it_buyc,reform:l.it_reform,irpf:l.it_irpf};
+    var rounded={}; // importes de pantalla, para reutilizarlos en el coste
+    o.steps.forEach(function(st,i){
+      var when=st.k==='irpf'?l.st_when_irpf(p.saleYear+1):'';
+      html+='<div class="step"><div class="step-h"><span class="step-n">'+(i+1)+'</span>'+stepNames[st.k]+(when?'<span class="step-when">'+when+'</span>':'')+'</div>';
+      st.items.forEach(function(it){
+        var a=Math.round(it[1]); rounded[it[0]]=-a; bal+=a;
+        var name=itemNames[it[0]];
+        if(it[0]==='itp') name+=' <span class="pct">('+pct(o.itpEff,2)+')</span>';
+        if(it[0]==='irpf' && !o.hasTax) name=l.it_irpf;
+        var pos=a>0||(a===0&&it[1]>0);
+        html+='<div class="row"><span class="l"><span class="tag '+(pos?'plus':'minus')+'">'+(pos?'+':'−')+'</span> '+name+'</span><span class="v '+(a===0?'':(pos?'pos':'neg'))+'">'+(a===0?'':(pos?'+ ':'− '))+eur(Math.abs(a))+'</span></div>';
+      });
+      html+='<div class="row bal'+(bal<0?' neg':'')+'"><span class="l">'+l.st_after+'</span><span class="v">'+eurS(bal)+'</span></div></div>';
+      if(bal<minBal){ minBal=bal; minAt=st.k; }
+    });
+    $('stepsBody').innerHTML=html;
+    var final=bal;
+    var notes=[];
+    if(p.couple){ notes.push(l.steps_note_share(pct(o.shares.down)+' / '+pct(o.shares.mort)+' / '+pct(o.shares.old))); }
+    notes.push(order==='buy'?l.steps_note_ord_buy:l.steps_note_ord_sell);
+    $('stepsNote').textContent=notes.join(' ');
+
+    // ---- Resultado principal ----
+    var heroBig=$('heroVal');
+    $('heroEyebrow').textContent=final>=0?l.hero_left:l.hero_short;
+    heroBig.textContent=eur(Math.abs(final)); heroBig.classList.toggle('neg',final<0);
+    var myMort=Math.round(o.myMort), myPay=Math.round(o.myPay);
+    $('heroSub').textContent=(o.mort>0?l.hero_sub(eur(myMort),eur(myPay)):l.hero_sub_nomort)+(o.hasTax?'':l.hero_pretax);
+
+    // ---- KPIs ----
+    $('kMort').textContent=eur(Math.round(o.mort));
+    $('kMortNote').textContent=l.mort_note(Math.round(p.ltv*100),Math.round(p.years))+' · '+eur(Math.round(o.pay))+'/'+(currentLang==='en'?'mo':'mes')+(p.couple?' · '+l.mort_note_you(eur(myMort)):'');
+    var fr={itp:rounded.itp||0,buyc:rounded.buyc||0,sellc:rounded.sellc||0,cancel:rounded.cancel||0,pm:rounded.pm||0,irpfh:Math.round(o.me.taxHouse)};
+    var frTot=fr.itp+fr.buyc+fr.sellc+fr.cancel+fr.pm+fr.irpfh;
+    $('kCost').textContent=eur(frTot);
+    $('kCostNote').textContent=l.cost_note_k(pct(frTot/p.newPrice,1));
+
+    // ---- Aviso ----
+    var cls,ic,tt,tx;
+    var saleNet=p.salePrice-p.pendingMort-o.sellCosts-o.cancelFee;
+    if(final<0){ cls='bad'; ic='⛔'; tt=l.n_short_t; tx=l.n_short_p(eur(-final)); }
+    else if(minBal<0){ cls='warn'; ic='🌉'; tt=l.n_bridge_t; tx=l.n_bridge_p(eur(-minBal),order==='buy'?l.when_buy_sell:l.when_sell_buy); }
+    else { cls='ok'; ic='✅'; tt=l.n_ok_t; tx=l.n_ok_p(eur(minBal)); }
+    if(saleNet<0 && cls==='ok'){ cls='warn'; ic='⚠️'; tt=l.n_negsale_t; tx=l.n_negsale_p; }
+    $('notice').className='notice '+cls; $('noticeIc').textContent=ic; $('noticeTitle').textContent=tt; $('noticeText').textContent=tx;
+
+    // ---- Impuestos ----
+    $('taxBody').innerHTML=renderTax(o,p,rounded);
+
+    // ---- Coste y patrimonio ----
+    var ch='';
+    [['itp',l.c_itp],['buyc',l.c_buyc],['sellc',l.c_sellc],['cancel',l.c_cancel],['pm',l.c_pm],['irpfh',l.c_irpfh]].forEach(function(r){
+      if(fr[r[0]]>0 || r[0]==='itp' || r[0]==='buyc' || r[0]==='sellc') ch+='<div class="row"><span class="l">'+r[1]+'</span><span class="v">'+eur(fr[r[0]])+'</span></div>';
+    });
+    ch+='<div class="row total"><span class="l">'+l.c_total+'</span><span class="v">'+eur(frTot)+'</span></div>';
+    var nwBefore=Math.round(p.savings)+Math.round((p.salePrice-p.pendingMort)*o.shares.old);
+    var nwAfter=final+Math.round(p.newPrice*o.ownNew)-myMort;
+    ch+='<p class="blocktitle" style="margin-top:1.3rem">'+l.c_nw_h+'</p>';
+    ch+='<div class="row"><span class="l">'+l.c_nw_before+'</span><span class="v">'+eurS(nwBefore)+'</span></div>';
+    ch+='<div class="row"><span class="l">'+l.c_nw_after+'</span><span class="v">'+eurS(nwAfter)+'</span></div>';
+    ch+='<div class="row total"><span class="l">'+l.c_nw_diff+'</span><span class="v '+(nwAfter-nwBefore<0?'neg':'pos')+'">'+eurS(nwAfter-nwBefore)+'</span></div>';
+    ch+='<p class="flow-note">'+l.c_nw_diff_note+(p.couple?l.c_nw_couple:'')+'</p>';
+    $('costBody').innerHTML=ch;
+
+    $('results').classList.remove('hidden');
+    AstroUX.showResult({ label:final>=0?l.bar_lbl:l.hero_short, value:eur(Math.abs(final)), hero:$('hero'), state:shareQuery(),
+      summary:{ label:'Swap · '+(final>=0?l.bar_lbl:l.hero_short), value:eur(Math.abs(final)) } });
+    if(trackNext){ trackNext=false; try{ if(window.umami) window.umami.track('swap_done',{order:order,tax:o.hasTax?1:0,couple:p.couple?1:0}); }catch(e){} }
+  }
+
+  function row(label,val,cls){ return '<div class="row'+(cls?' '+cls:'')+'"><span class="l">'+label+'</span><span class="v">'+val+'</span></div>'; }
+  function renderTax(o,p,rounded){
+    var l=L(), h='';
+    if(!o.hasTax){
+      h+='<p class="mini-info" style="margin-top:0">'+l.tx_pending+'</p>';
+      if(o.me.taxTotal>0) h+=row(l.tx_tax_sh,eur(Math.round(o.me.taxTotal)));
+      return h;
+    }
+    var m=o.me, sh=o.shares.old<1;
+    h+='<p class="blocktitle">'+l.tx_irpf_h+(sh?' · '+l.pm_you(pct(o.shares.old)):'')+'</p>';
+    var vt=Math.round(m.vt), va=Math.round(m.va);
+    h+=row(l.tx_vt,eur(vt));
+    h+=row(l.tx_va,'− '+eur(va));
+    if(m.loss || m.gain<=0){ h+=row(l.tx_loss,eur(0),'total'); }
+    else {
+      var g=vt-va; h+=row(l.tx_gain,eur(g),'total');
+      if(m.abat>0) h+=row(l.tx_abat,'− '+eur(Math.round(m.abat)),'sub');
+      if(m.exWhy==='reinv'){
+        h+=row(l.tx_obtained,eur(Math.round(m.obtained)),'sub');
+        h+=row(l.tx_reinvest,eur(Math.round(m.reinvest)),'sub');
+      }
+      var gr=g-Math.round(m.abat), ex=Math.round(gr*m.exPct);
+      h+=row(l.tx_ex(pct(m.exPct)),'− '+eur(ex));
+      h+=row(l.tx_taxable,eur(gr-ex));
+      h+=row(l.tx_tax,eur(Math.round(m.taxHouse)),'total');
+      var why={age:l.tx_why_age,nohab:l.tx_why_nohab,nonew:l.tx_why_nonew}[m.exWhy] || (m.exPct>=1?l.tx_why_full:l.tx_why_part);
+      h+='<p class="flow-note">'+why+'</p>';
+      if(m.abat>0) h+='<p class="flow-note">'+l.tx_abat_note+'</p>';
+    }
+    if(m.taxShares>0.5) h+=row(l.tx_tax_sh,eur(Math.round(m.taxShares)));
+    if(o.buyCostsOldEst) h+='<p class="mini-warn">'+l.tx_est_costs(eur(p.buyPrice*.11))+'</p>';
+
+    // Plusvalía
+    h+='<p class="blocktitle" style="margin-top:1.4rem">'+l.tx_pm_h+'</p>';
+    if(o.pmMethod==='none'){ h+='<p class="flow-note" style="margin-top:.2rem">'+l.pm_none+'</p>'; }
+    else {
+      if(o.hasCat) h+=row(l.pm_obj_l(dec(o.coef),l.yrs(o.years)),eur(Math.round(o.pmObj)));
+      h+=row(l.pm_real_l,eur(Math.round(o.pmReal)));
+      h+=row(o.hasCat?l.pm_pay:l.tx_pm_h,eur(Math.round(o.pm)),'total');
+      if(sh) h+=row(l.pm_you(pct(o.shares.old)),eur(rounded.pm||0),'sub');
+      if(!o.hasCat) h+='<p class="mini-warn">'+l.pm_est+'</p>';
+    }
+    if(o.partner){
+      h+='<p class="blocktitle" style="margin-top:1.4rem">'+l.partner_h+' ('+pct(o.partner.share)+')</p>';
+      h+=row(l.partner_tax,eur(Math.round(o.partner.taxTotal)));
+      h+=row(l.partner_pm,eur(Math.round(o.partner.pm)));
+      h+='<p class="flow-note">'+l.partner_note+'</p>';
+    }
+    return h;
+  }
+
+  /* ===================== Compartir por URL / recordar =====================
+     Solo viajan los campos con valor y los que difieren del valor por defecto.
+     Con parámetros en la URL se salta el gancho y se abre en resultados.         */
+  var Q={newPrice:'p',salePrice:'v',pendingMort:'h',savings:'a',ltv:'ltv',rate:'i',years:'y',reform:'r',ccaa:'cc',itpRed:'itr',buyCostPct:'gc',
+    agencyPct:'ag',sellOther:'gv',mortType:'mt',mortAge:'ma',buyPrice:'pc',buyYear:'ac',buyCostsOld:'gco',improvements:'mj',saleYear:'av',
+    habitual:'hb',newHabitual:'nh',age65:'s65',sharesGain:'gi',otherSavings:'oa',catSuelo:'cs',catTotal:'ct',munRate:'tm',coef:'cf',
+    couple:'dos',downShare:'pe',mortShare:'ph',reformShare:'pr',oldShare:'pv'};
+  var DEF={};
+  function snapshotDefaults(){ Object.keys(Q).forEach(function(id){ var el=$(id); DEF[id]=el.type==='checkbox'?el.checked:el.value; }); }
+  function shareQuery(){
+    var q=['o='+(order==='buy'?'b':'s')];
+    Object.keys(Q).forEach(function(id){
+      var el=$(id), v;
+      if(el.type==='checkbox'){ if(el.checked!==DEF[id]) q.push(Q[id]+'='+(el.checked?1:0)); return; }
+      if(el.tagName==='SELECT'){ if(el.value!==DEF[id]) q.push(Q[id]+'='+el.value); return; }
+      if(!el.value.trim() || parseNum(el.value)===parseNum(DEF[id])) return;
+      v=Math.round(parseNum(el.value)*10000)/10000;
+      q.push(Q[id]+'='+v);
+    });
+    return q.join('&');
+  }
+  function applyQuery(qs){
+    var p={}; qs.replace(/^\?/,'').split('&').forEach(function(kv){ var i=kv.indexOf('='); if(i>0) p[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1)); });
+    if(!p.p || !p.v) return false;
+    Object.keys(Q).forEach(function(id){
+      var k=Q[id]; if(!(k in p)) return;
+      var el=$(id), val=p[k];
+      if(el.type==='checkbox'){ el.checked=val==='1'; return; }
+      if(el.tagName==='SELECT'){ if(el.querySelector('option[value="'+val.replace(/[^a-z]/g,'')+'"]')) el.value=val; return; }
+      if(!/^-?\d{1,10}(\.\d{1,4})?$/.test(val)) return;
+      var n=parseFloat(val);
+      el.value=MONEY.indexOf(id)>=0?groupThousands(''+Math.round(n)):(currentLang==='en'?''+n:(''+n).replace('.',','));
+    });
+    $('coupleWrap').classList.toggle('hidden',!$('couple').checked);
+    order=p.o==='b'?'buy':'sell';
+    $('ordSell').classList.toggle('on',order==='sell'); $('ordBuy').classList.toggle('on',order==='buy');
+    return true;
+  }
+  function openWithResults(){
+    calculated=true; refreshHints(); calc(); showLegal(); $('feedbackWrap').style.display='';
+  }
+  function copyText(text,done){
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text); done(); }); }
+    else { fallbackCopy(text); done(); }
+  }
+  function fallbackCopy(text){ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); }
+  $('shareBtn').addEventListener('click',function(){
+    var url=location.href.split('?')[0].split('#')[0]+'?'+shareQuery();
+    var text=L().share_text($('heroVal').textContent.trim());
+    try{ history.replaceState(null,'',url); }catch(e){}
+    try{ if(window.umami) window.umami.track('share_click',{app:'swap'}); }catch(e){}
+    var touch=window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+    if(navigator.share && touch){ navigator.share({ title:document.title, text:text, url:url }).catch(function(){}); return; }
+    copyText(url,function(){ var c=$('copied'); c.classList.add('show'); setTimeout(function(){ c.classList.remove('show'); },2200); });
+  });
+
+  /* ===================== Arranque ===================== */
+  fillCCAA(); $('ccaa').value='cat';
+  snapshotDefaults();
+  applyStatic(); refreshHints();
+  AstroUX.init({ app:'mudanza' });
+  AstroUX.mountRemember($('calcBtn').parentNode);
+  (function(){
+    if(location.search && applyQuery(location.search)){ openWithResults(); return; }   // regla 5: enlace con datos → resultados
+    var saved=AstroUX.restoreState();
+    if(saved && applyQuery(saved)) openWithResults();
+  })();
+})();
+</script>
+</body>
+</html>
